@@ -1,0 +1,98 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Demo") }}{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h2>{{ _("Defence demo — six steps") }}</h2>
+  <p>{{ _("demo.lead")|safe }}</p>
+  <div class="row-actions"><button id="runAll">{{ _("Run all steps") }}</button>
+    <span class="muted small">{{ _("works offline · no link is opened") }}</span></div>
+</section>
+<section class="wrap" id="steps"></section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  const STEPS=[
+    {t:_("demo.s1.t"), u:"https://en.wikipedia.org/wiki/Astana", mode:"analyze", say:_("demo.s1.say")},
+    {t:_("demo.s2.t"), u:"http://paypal.com.account-verify.support-center.xyz/signin/webscr?cmd=_login", mode:"analyze", say:_("demo.s2.say")},
+    {t:_("demo.s3.t"), u:"https://kaspl.kz/bank/login", mode:"analyze", say:_("demo.s3.say")},
+    {t:_("demo.s4.t"), u:"https://xn--pypal-4ve.com/", mode:"analyze", say:_("demo.s4.say")},
+    {t:_("demo.s5.t"), u:"https://microsoft-365-authentication.firebaseapp.com/login.html", mode:"analyze", say:_("demo.s5.say")},
+    {t:_("demo.s6.t"), u:"https://www.enu.kz", mode:"robust", say:_("demo.s6.say")},
+  ];
+  const wrap=document.getElementById("steps");
+  const el=(tag,cls,txt)=>{const e=document.createElement(tag); if(cls)e.className=cls; if(txt!==undefined)e.textContent=txt; return e};
+  const variantName=v=>v.replace("no www",_("no www")).replace("generic path added",_("generic path added")).replace("login path added",_("login path added"));
+
+  STEPS.forEach((s,i)=>{
+    const card=el("div","card");
+    const h=el("h3",null,s.t); card.append(h);
+    const say=el("p","muted small"); say.innerHTML=s.say; card.append(say);
+    const row=el("div","row-actions"); row.style.margin="10px 0 0";
+    const code=el("code","url-cell",s.u); code.style.background="#f8fafc"; code.style.padding="6px 9px";
+    code.style.border="1px solid var(--line)"; code.style.borderRadius="8px";
+    const btn=el("button",null,_("Run")); btn.type="button";
+    const link=document.createElement("a"); link.className="btn ghost";
+    link.href=(s.mode==="robust"?"/robustness?u=":"/?u=")+encodeURIComponent(s.u);
+    link.target="_blank"; link.textContent=s.mode==="robust"?_("open robustness lab"):_("open in analyzer");
+    row.append(code,btn,link); card.append(row);
+    const out=el("div"); out.style.marginTop="12px"; out.hidden=true; card.append(out);
+    btn.onclick=()=>run(s,btn,out);
+    card.dataset.i=i; wrap.append(card);
+  });
+
+  async function run(s,btn,out){
+    btn.disabled=true; btn.innerHTML='<span class="spinner"></span>';
+    out.hidden=false; out.innerHTML="";
+    try{
+      if(s.mode==="analyze"){
+        const r=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:s.u})});
+        const d=await r.json(); if(!r.ok) throw new Error(d.error);
+        const head=el("div","row-actions"); head.style.margin="0 0 10px";
+        const pill=el("span","pill "+d.risk.key,(d.risk.verdict_t||d.risk.verdict)+" · "+(d.probability*100).toFixed(1)+"%");
+        pill.style.fontSize="14px"; pill.style.padding="5px 14px";
+        head.append(pill, el("span","muted small",_("structural {s}% · lexical {l}% · {ms} ms",
+          {s:(d.struct_prob*100).toFixed(0), l:(d.ngram_prob*100).toFixed(0), ms:d.latency_ms})));
+        out.append(head);
+        const ul=el("ul","findings");
+        d.findings.slice(0,3).forEach(f=>{const li=el("li",f.level); li.append(el("span","t",f.title));
+          const sp=el("span"); sp.innerHTML=f.detail; li.append(sp); ul.append(li)});
+        out.append(ul);
+        if(d.contributions&&d.contributions.length){
+          const cb=el("div","contrib"); cb.style.marginTop="10px";
+          const maxc=Math.max(...d.contributions.map(c=>Math.abs(c.contribution)),0.01);
+          d.contributions.slice(0,4).forEach(c=>{
+            const row=el("div","row"); const nm=el("div","nm",c.label);
+            nm.append(el("small","",c.feature+" = "+(Number.isInteger(c.value)?c.value:c.value.toFixed(3))));
+            const tr=el("div","track"); const bar=el("i",c.contribution>0?"pos":"neg");
+            bar.style.width=(Math.abs(c.contribution)/maxc)*50+"%"; tr.append(bar);
+            row.append(nm,tr,el("div","v",(c.contribution>0?"+":"")+c.contribution.toFixed(2))); cb.append(row)});
+          out.append(cb);
+        }
+      } else {
+        const r=await fetch("/api/robustness",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:s.u})});
+        const d=await r.json(); if(!r.ok) throw new Error(d.error);
+        const t=el("table");
+        const hr=el("tr"); [_("Variant"),_("URL"),_("SSA-CSA (proposed)"),_("Baseline (no CSA)")].forEach((x,i)=>{
+          const th=el("th",i>1?"num":null,x); hr.append(th)}); t.append(hr);
+        const cell=p=>{const td=el("td","num"); if(p===null){td.textContent="—";return td}
+          const sp=el("span","pill "+(p>=.85?"high":p>=.5?"elevated":p>=.2?"low":"minimal"),(p*100).toFixed(1)+"% "+(p>=.5?_("phishing"):_("legit"))); td.append(sp); return td};
+        d.rows.forEach(x=>{const tr=el("tr"); tr.append(el("td","small",variantName(x.variant)), el("td","url-cell",x.url), cell(x.proposed), cell(x.baseline)); t.append(tr)});
+        const wrapT=el("div","table-wrap"); wrapT.append(t); out.append(wrapT);
+        const note=el("p","muted small");
+        const disagree = d.rows.some(x=>x.baseline!==null && (x.baseline>=.5)!==(x.proposed>=.5));
+        const yn=f=>`<b style="color:${f?'#dc2626':'#16a34a'}">${f?_("yes — unstable"):_("no")}</b>`;
+        note.innerHTML = _("demo.robust.note",{b:yn(d.baseline_flips),p:yn(d.proposed_flips)})
+          + (disagree ? " " + _("demo.robust.disagree") : "") + " " + _("demo.robust.stats");
+        note.style.marginTop="8px"; out.append(note);
+      }
+    }catch(e){ out.append(el("div","error",e.message)); }
+    btn.disabled=false; btn.textContent=_("Run again");
+  }
+  document.getElementById("runAll").onclick=async()=>{
+    const cards=[...wrap.querySelectorAll(".card")];
+    for(const c of cards){ await c.querySelector("button").click(); await new Promise(r=>setTimeout(r,400)); }
+  };
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block title %}{{ _("QR code check") }}{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h2>{{ _("QR code check") }}</h2>
+  <p>{{ _("qr.lead")|safe }}</p>
+</section>
+<section class="wrap">
+  {% if not qr_ok %}
+  <div class="error">{{ _("QR decoding is not installed: run pip install zxing-cpp") }}</div>
+  {% endif %}
+  <div class="card">
+    <div id="drop" class="qr-drop" tabindex="0">
+      <div class="qr-drop-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M17 20h.01M20 17v4h-3"/></svg>
+      </div>
+      <p>{{ _("Drop an image here, paste it with Ctrl+V, or") }}</p>
+      <div class="row-actions" style="justify-content:center">
+        <label class="btn" for="file">{{ _("Choose a file") }}</label>
+        <input type="file" id="file" accept="image/*" hidden>
+        <button class="ghost" id="camBtn" type="button">{{ _("Use the camera") }}</button>
+      </div>
+      <div class="qr-cam" id="camBox" hidden>
+        <video id="video" playsinline muted></video>
+        <div class="muted small" id="camStatus">{{ _("Point the camera at a QR code…") }}</div>
+        <button class="ghost" id="camStop" type="button">{{ _("Stop the camera") }}</button>
+      </div>
+    </div>
+    <div class="row-actions qr-samples">
+      <span class="muted small">{{ _("Try a sample:") }}</span>
+      <button class="ghost small-btn" data-s="parking">{{ _("Parking payment poster") }}</button>
+      <button class="ghost small-btn" data-s="bank">{{ _("Bank payment link") }}</button>
+      <button class="ghost small-btn" data-s="short">{{ _("Short link") }}</button>
+      <button class="ghost small-btn" data-s="wifi">{{ _("Free Wi-Fi") }}</button>
+      <button class="ghost small-btn" data-s="otp">{{ _("2FA setup code") }}</button>
+      <span id="status" class="muted small"></span>
+    </div>
+  </div>
+
+  <div id="out" hidden>
+    <div class="qr-summary" id="summary"></div>
+    <div class="qr-grid">
+      <div class="card qr-preview"><canvas id="canvas"></canvas></div>
+      <div id="codes"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+window.QR_L = {{ {
+  "none": _("No QR code found in this image. Try a sharper or closer photo."),
+  "summary": _("{n} QR code(s) found · {d} dangerous · {ms} ms"),
+  "allClear": _("No dangerous content found"),
+  "danger": _("Dangerous content found"),
+  "code": _("QR code {i}"),
+  "contents": _("Contents"),
+  "noLinks": _("No links inside this code."),
+  "explain": _("open in analyzer →"),
+  "reading": _("Reading the image…"),
+  "camErr": _("The camera is not available: {e}"),
+  "ssid": _("Network"), "security": _("Security"),
+  "kind.url": _("qr.kind.url"), "kind.wifi": _("qr.kind.wifi"), "kind.otpauth": _("qr.kind.otpauth"),
+  "kind.crypto": _("qr.kind.crypto"), "kind.email": _("qr.kind.email"), "kind.phone": _("qr.kind.phone"),
+  "kind.sms": _("qr.kind.sms"), "kind.contact": _("qr.kind.contact"), "kind.geo": _("qr.kind.geo"),
+  "kind.text": _("qr.kind.text"),
+  "note.shortener": _("qr.note.shortener"), "note.not_https": _("qr.note.not_https"),
+  "note.wifi": _("qr.note.wifi"), "note.wifi_open": _("qr.note.wifi_open"), "note.otpauth": _("qr.note.otpauth"),
+  "note.crypto": _("qr.note.crypto"), "note.sms": _("qr.note.sms"), "note.tel": _("qr.note.tel")
+}|tojson }};
+</script>
+<script src="/static/qr.js"></script>
+{% endblock %}

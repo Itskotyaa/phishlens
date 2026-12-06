@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block title %}{{ _("History") }}{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h2>{{ _("History") }}</h2>
+  <p>{{ _("history.lead")|safe }}</p>
+</section>
+<section class="wrap" id="stats">
+  <div class="stats-head">
+    <div>
+      <h3 style="margin:0">{{ _("Statistics") }}</h3>
+      <p class="muted small" style="margin:4px 0 0">{{ _("history.charts.lead") }}</p>
+    </div>
+    <div class="seg-ctl" role="group" aria-label="period">
+      <button data-days="7">{{ _("7 days") }}</button><button data-days="30" class="on">{{ _("30 days") }}</button><button data-days="90">{{ _("90 days") }}</button>
+    </div>
+  </div>
+  <div class="card viz">
+    <div class="viz-title"><b>{{ _("Checks per day") }}</b> <span class="muted small" id="vPeriod"></span>
+      <span class="legend-k"><i class="sw ph"></i>{{ _("Phishing") }} <i class="sw lg"></i>{{ _("Legitimate") }}</span></div>
+    <div id="chDaily" class="ch"></div>
+    <details class="small"><summary>{{ _("Show as a table") }}</summary><div class="table-wrap"><table id="tDaily"></table></div></details>
+  </div>
+  <div class="grid-2 viz-2">
+    <div class="card viz">
+      <div class="viz-title"><b>{{ _("By mode") }}</b>
+        <span class="legend-k"><i class="sw ph"></i>{{ _("Phishing") }} <i class="sw lg"></i>{{ _("Legitimate") }}</span></div>
+      <div id="chMode" class="ch"></div>
+    </div>
+    <div class="card viz">
+      <div class="viz-title"><b>{{ _("Most impersonated brands") }}</b></div>
+      <div id="chBrands" class="ch"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="viz-title"><b>{{ _("Phishing domains seen most often") }}</b></div>
+    <div class="table-wrap"><table id="tDomains"></table></div>
+  </div>
+</section>
+<div class="viz-tip" id="vizTip" hidden></div>
+<section class="wrap" id="trusted">
+  <div class="card">
+    <h3>{{ _("Sites you trust") }}</h3>
+    <p class="muted small">{{ _("history.trusted.lead")|safe }}</p>
+    {% if trusted %}
+    <div class="table-wrap"><table class="trusted-list">
+      <tr><th>{{ _("Domain") }}</th><th>{{ _("Added") }}</th><th>{{ _("Marked from") }}</th><th>{{ _("Example") }}</th><th></th></tr>
+      {% for t in trusted %}
+      <tr>
+        <td><b>{{ t.domain }}</b></td>
+        <td class="muted small">{{ t.since.replace('T',' ') }}</td>
+        <td class="muted small">{{ _("source." ~ t.source) }}</td>
+        <td class="url-cell small">{{ t.example_url }}</td>
+        <td><button class="ghost untrust" data-d="{{ t.domain }}">{{ _("Remove") }}</button></td>
+      </tr>
+      {% endfor %}
+    </table></div>
+    {% else %}
+    <p class="muted">{{ _("history.trusted.empty")|safe }}</p>
+    {% endif %}
+    <p class="muted small" style="margin-top:10px">{{ _("Reports collected for retraining: {a} false alarms, {b} missed phishing.").format(a=fb_stats.reports_not_phishing, b=fb_stats.reports_phishing) }}</p>
+  </div>
+</section>
+<section class="wrap">
+  <div class="grid-4" style="margin-bottom:18px">
+    <div class="kpi"><b>{{ stats[0] or 0 }}</b><span>{{ _("checks in total") }}</span></div>
+    <div class="kpi red"><b>{{ stats[1] or 0 }}</b><span>{{ _("phishing verdicts") }}</span></div>
+    <div class="kpi green"><b>{{ (stats[0] or 0) - (stats[1] or 0) }}</b><span>{{ _("legitimate verdicts") }}</span></div>
+    <div class="kpi"><button class="ghost" id="clear" style="width:100%">{{ _("Clear history") }}</button></div>
+  </div>
+  <div class="card">
+    {% if rows %}
+    <div class="table-wrap"><table>
+      <tr><th>{{ _("Time") }}</th><th>{{ _("URL") }}</th><th>{{ _("Verdict") }}</th><th class="num">{{ _("Probability") }}</th><th>{{ _("Mode") }}</th><th></th></tr>
+      {% for ts,url,p,v,src in rows %}
+      <tr>
+        <td class="muted small">{{ ts.replace('T',' ') }}</td>
+        <td class="url-cell">{{ url }}</td>
+        <td><span class="pill {{ 'high' if p>=0.85 else 'elevated' if p>=0.5 else 'low' if p>=0.2 else 'minimal' }}">{{ _(v) }}</span></td>
+        <td class="num">{{ '%.1f'|format(p*100) }}%</td>
+        <td class="muted small">{{ _("mode." ~ src) }}</td>
+        <td><a href="/?u={{ url|urlencode }}">{{ _("explain →") }}</a></td>
+      </tr>
+      {% endfor %}
+    </table></div>
+    {% else %}
+    <p class="muted">{{ _("history.empty")|safe }}</p>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+window.HIST_L = {{ {
+  "ph": _("Phishing"), "lg": _("Legitimate"), "period": _("Last {n} days"), "total": _("Total"),
+  "noPh": _("No phishing found yet."), "noBrands": _("No brand impersonation found yet."), "empty": _("No checks in this period."),
+  "day": _("Day"), "domain": _("Domain"), "count": _("Count"), "last": _("Last seen"), "brand": _("Brand"), "mode": _("Mode")
+}|tojson }};
+window.HIST_LANG = {{ lang|tojson }};
+</script>
+<script src="/static/history.js"></script>
+<script>
+document.querySelectorAll(".untrust").forEach(b=>b.onclick=async()=>{
+  await fetch("/api/v1/trusted/"+encodeURIComponent(b.dataset.d),{method:"DELETE"});location.reload()});
+document.getElementById("clear").onclick=async()=>{await fetch("/history/clear",{method:"POST"});location.reload()};
+</script>
+{% endblock %}

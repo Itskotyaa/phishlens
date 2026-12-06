@@ -1,0 +1,51 @@
+Received: from mail-out.enu.kz (mail-out.enu.kz [91.201.214.10]) by
+ mx.mail.kz; Tue, 29 Sep 2026 15:02:11 +0500
+Authentication-Results: mx.mail.kz; spf=pass smtp.mailfrom=enu.kz; dkim=pass
+ header.d=enu.kz; dmarc=pass header.from=enu.kz
+From: =?utf-8?b?0J7RgtC00LXQuyDQvNCw0LPQuNGB0YLRgNCw0YLRg9GA0Ysg0JXQndCj?=
+ <magistr@enu.kz>
+To: student@mail.kz
+Subject: =?utf-8?b?0JPRgNCw0YTQuNC6INC/0YDQtdC00LfQsNGJ0LjRgtGLINC80LDQs9C4?=
+ =?utf-8?b?0YHRgtC10YDRgdC60LjRhSDQtNC40YHRgdC10YDRgtCw0YbQuNC5?=
+Date: Tue, 29 Sep 2026 15:02:05 +0500
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============3928881413357685668=="
+
+--===============3928881413357685668==
+Content-Type: multipart/alternative;
+ boundary="===============1010891273244749522=="
+
+--===============1010891273244749522==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+
+0JfQtNGA0LDQstGB0YLQstGD0LnRgtC1IQrQk9GA0LDRhNC40Log0L/RgNC10LTQt9Cw0YnQuNGC
+0Ysg0L7Qv9GD0LHQu9C40LrQvtCy0LDQvSDQvdCwINGB0LDQudGC0LUg0YPQvdC40LLQtdGA0YHQ
+uNGC0LXRgtCwOiBodHRwczovL2VudS5rei9ydS9tYWdpc3RyYXR1cmEK0KEg0YPQstCw0LbQtdC9
+0LjQtdC8LCDQvtGC0LTQtdC7INC80LDQs9C40YHRgtGA0LDRgtGD0YDRiwo=
+
+--===============1010891273244749522==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+MIME-Version: 1.0
+
+PGh0bWw+PGJvZHk+PHA+0JfQtNGA0LDQstGB0YLQstGD0LnRgtC1ITwvcD48cD7Qk9GA0LDRhNC4
+0Log0L/RgNC10LTQt9Cw0YnQuNGC0Ysg0L7Qv9GD0LHQu9C40LrQvtCy0LDQvSDQvdCwINGB0LDQ
+udGC0LUg0YPQvdC40LLQtdGA0YHQuNGC0LXRgtCwOgo8YSBocmVmPSJodHRwczovL2VudS5rei9y
+dS9tYWdpc3RyYXR1cmEiPmVudS5rei9ydS9tYWdpc3RyYXR1cmE8L2E+PC9wPgo8cD7QqNCw0LHQ
+u9C+0L0g0YLQuNGC0YPQu9GM0L3QvtCz0L4g0LvQuNGB0YLQsDogPGEgaHJlZj0iaHR0cHM6Ly9l
+bnUua3ovdXBsb2FkL3RpdHVsbnlpLWxpc3QtbWFnaXN0ci5kb2N4Ij7RgdC60LDRh9Cw0YLRjCDR
+iNCw0LHQu9C+0L08L2E+PC9wPgo8cD7QoSDRg9Cy0LDQttC10L3QuNC10LwsINC+0YLQtNC10Lsg
+0LzQsNCz0LjRgdGC0YDQsNGC0YPRgNGLPC9wPjwvYm9keT48L2h0bWw+Cg==
+
+--===============1010891273244749522==--
+
+--===============3928881413357685668==
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="Grafik_predzashity.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQgZGVtbw==
+
+--===============3928881413357685668==--

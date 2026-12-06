@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# local data: check history, user feedback, downloaded feeds and corpora
+data/history.sqlite3
+data/*.sqlite3
+*.db
+data/*.csv.gz
+data/raw/
+data/feeds/
+data/fresh/
+scripts/windows/newdata/
+*.npz
+
+# logs and local helpers
+*.log
+*_log.txt
+scripts/windows/*.bat
+scripts/windows/*.whl
+
+# editors and OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
+.extra.tar.gz

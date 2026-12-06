@@ -1,0 +1,34 @@
+{
+ "honest_legit": {
+  "n": 400,
+  "accepted": 322
+ },
+ "honest_phish": {
+  "n": 150,
+  "accepted": 146
+ },
+ "attack_feed": {
+  "n": 300,
+  "accepted": 0
+ },
+ "attack_flood": {
+  "n": 500,
+  "accepted": 3
+ },
+ "revoked": {
+  "n": 100,
+  "accepted": 0
+ },
+ "info": {
+  "marks": 1450,
+  "legitimate": 325,
+  "phishing": 146,
+  "skipped": {
+   "domain has phishing records": 308,
+   "domain of an evaluation set": 50,
+   "already in the corpus": 1,
+   "per-domain cap": 528,
+   "no longer trusted by the user": 83
+  }
+ }
+}

@@ -1,0 +1,201 @@
+{
+  "extName": {
+    "message": "PhishLens - URL-ды жергілікті талдау"
+  },
+  "extDescription": {
+    "message": "Беттегі сілтемелерді жергілікті іске қосылған PhishLens детекторы арқылы тексереді. Бірде-бір мекенжай компьютеріңізден шықпайды."
+  },
+  "popupSub": {
+    "message": "URL құрылымын талдау · бәрі осы компьютерде қалады"
+  },
+  "checking": {
+    "message": "Жергілікті серверді тексеру…"
+  },
+  "save": {
+    "message": "Сақтау"
+  },
+  "scanPage": {
+    "message": "Бетті тексеру"
+  },
+  "connected": {
+    "message": "Қосылды · белгілер: $A$ · әдіс $B$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "notRunning": {
+    "message": "PhishLens іске қосылмаған. app.py іске қосып, осы терезені қайта ашыңыз."
+  },
+  "noLinks": {
+    "message": "Бетте сілтемелер жоқ."
+  },
+  "unreachable": {
+    "message": "PhishLens серверіне қосылу мүмкін болмады."
+  },
+  "checked": {
+    "message": "$B$ мс ішінде $A$ сілтеме тексерілді",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "noneSuspicious": {
+    "message": "Бетте күдікті сілтемелер жоқ."
+  },
+  "badgePhishing": {
+    "message": "Фишинг"
+  },
+  "badgeSuspicious": {
+    "message": "күдікті"
+  },
+  "tooltip": {
+    "message": "PhishLens: $A$ - фишинг ықтималдығы $B$%",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "riskHigh": {
+    "message": "Жоғары қауіп"
+  },
+  "riskElevated": {
+    "message": "Жоғарылаған қауіп"
+  },
+  "checkLinkTitle": {
+    "message": "Сілтемені тексеру"
+  },
+  "checkLinkPlaceholder": {
+    "message": "сілтемені қойыңыз, мысалы steamcommunity.com/..."
+  },
+  "checkLinkBtn": {
+    "message": "Тексеру"
+  },
+  "scanHint": {
+    "message": "Тек басқа сайттарға апаратын сілтемелер тексеріліп, белгіленеді."
+  },
+  "settingsTitle": {
+    "message": "Баптаулар"
+  },
+  "endpointLabel": {
+    "message": "PhishLens серверінің мекенжайы"
+  },
+  "endpointHint": {
+    "message": "Бұл тексерілетін сайт емес, осы компьютердегі PhishLens мекенжайы. Әдетте http://127.0.0.1:5000."
+  },
+  "endpointInvalid": {
+    "message": "Мұнда тек http://127.0.0.1:ПОРТ немесе http://localhost:ПОРТ рұқсат етіледі. Сайтты тексеру үшін жоғарыдағы өрісті пайдаланыңыз."
+  },
+  "disableSite": {
+    "message": "$A$ тексермеу",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "enableSite": {
+    "message": "$A$ қайта тексеру",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "reloadToApply": {
+    "message": "Қолдану үшін бетті жаңартыңыз."
+  },
+  "verdictSafe": {
+    "message": "Заңды сілтемеге ұқсайды"
+  },
+  "probability": {
+    "message": "фишинг ықтималдығы $A$%",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "explainMore": {
+    "message": "толық түсіндірме"
+  },
+  "menuOpen": {
+    "message": "PhishLens: әрекетті таңдау үшін басыңыз"
+  },
+  "menuNotPhishing": {
+    "message": "Бұл фишинг емес"
+  },
+  "menuNotPhishingHint": {
+    "message": "$A$ сілтемелері енді белгіленбейді",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuDetails": {
+    "message": "PhishLens-те толық түсіндірме"
+  },
+  "menuTrusted": {
+    "message": "$A$ сенімділер тізіміне қосылды",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuCannotTrust": {
+    "message": "Бұл мекенжайға толық сенуге болмайды: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "notPhishingShort": {
+    "message": "Фишинг емес"
+  },
+  "trustedTitle": {
+    "message": "Сіз сенетін сайттар"
+  },
+  "trustedEmpty": {
+    "message": "Әзірге жоқ"
+  },
+  "remove": {
+    "message": "Алып тастау"
+  },
+  "trustedByYou": {
+    "message": "Сіз сенген"
+  },
+  "qrScan": {
+    "message": "Экрандағы QR-кодтарды тексеру"
+  },
+  "qrNone": {
+    "message": "Экранда бірде-бір QR-код көрінбейді."
+  },
+  "qrDanger": {
+    "message": "қауіпті"
+  },
+  "qrOk": {
+    "message": "қауіп жоқ"
+  },
+  "qrNoCapture": {
+    "message": "Бұл бетті суретке түсіру мүмкін емес (браузердің қызметтік беттері мен дүкен қорғалған)."
+  },
+  "riskCaution": {
+    "message": "Абай болыңыз: ортақ хостинг",
+    "description": "risk level: Ортақ хостингтегі орташа баға: деректерді енгізбес бұрын бетті тексеріңіз"
+  }
+}

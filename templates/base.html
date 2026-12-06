@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PhishLens{% endblock %} · {{ _("URL Structure Phishing Detector") }}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='14' cy='14' r='9' fill='none' stroke='%236366f1' stroke-width='3.5'/%3E%3Cpath d='M21 21l7 7' stroke='%236366f1' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <script>
+    /* theme before first paint: saved choice, otherwise the system setting */
+    (function () {
+      var t = null;
+      try { t = localStorage.getItem("pl-theme"); } catch (e) {}
+      if (t !== "light" && t !== "dark") t = (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light";
+      document.documentElement.setAttribute("data-theme", t);
+    })();
+  </script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+    window.T = {{ js_i18n|tojson }};
+    window._ = function (key, vars) {
+      var s = (window.T && window.T[key]) || key;
+      if (vars) Object.keys(vars).forEach(function (k) { s = s.split("{" + k + "}").join(vars[k]); });
+      return s;
+    };
+  </script>
+</head>
+<body>
+{% set nav_icons = {
+  'analyze': '<path d="M10 14a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-.5.5"/><path d="M14 10a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l.5-.5"/>',
+  'message': '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/>',
+  'qr': '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 18v2"/>',
+  'batch': '<path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/>',
+  'robustness': '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.3 7.5 9.5 4.3-1.2 7.5-4.9 7.5-9.5V6L12 3z"/><path d="m9 12 2 2 4-4"/>',
+  'method': '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 19V5.5"/>',
+  'research': '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  'integrate': '<path d="M9 7V3M15 7V3M7 7h10v5a5 5 0 0 1-10 0V7zM12 17v4"/>',
+  'history': '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  'model': '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  'demo': '<circle cx="12" cy="12" r="8.5"/><path d="m10 8.5 5 3.5-5 3.5z"/>'
+} %}
+{% set nav_groups = [
+  (_("nav.check"), [('analyze','/',_("Analyzer")), ('message','/message',_("Message check")), ('qr','/qr',_("QR code")), ('batch','/batch',_("Batch"))]),
+  (_("nav.research"), [('robustness','/robustness',_("Robustness lab")), ('method','/method',_("Method")), ('research','/research',_("Experiments")), ('demo','/demo',_("Demo"))]),
+  (_("nav.system"), [('integrate','/integrate',_("Integration")), ('history','/history',_("History")), ('model','/model',_("Model"))])
+] %}
+<div class="shell">
+  <aside class="side" id="side">
+    <div class="side-top">
+      <a class="brand" href="/">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><circle cx="14" cy="14" r="9" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M21 21l7 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M9.5 14h9M14 9.5v9" stroke="currentColor" stroke-width="2" opacity=".55"/></svg></span>
+        <span class="brand-name">Phish<b>Lens</b></span>
+      </a>
+      <button class="icon-btn side-close" type="button" aria-label="Close menu" data-menu-close>
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav class="side-nav" aria-label="{{ _('Sections') }}">
+      {% for title, items in nav_groups %}
+      <div class="nav-group">
+        <div class="nav-title">{{ title }}</div>
+        {% for key, href, label in items %}
+        <a href="{{ href }}" class="{{ 'on' if page==key }}"{% if page==key %} aria-current="page"{% endif %}>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">{{ nav_icons[key]|safe }}</svg>
+          <span>{{ label }}</span>
+        </a>
+        {% endfor %}
+      </div>
+      {% endfor %}
+    </nav>
+    <a class="side-status" href="/model">
+      <div class="ss-top"><span class="dot"></span>{{ _("Model loaded") }}</div>
+      <div class="ss-name mono">SSA-CSA · {{ model_info.training_set or "model" }}</div>
+      <div class="ss-meta">{{ _("Trained") }}: {{ model_info.trained or "-" }}</div>
+      <div class="ss-meta">{{ _("Runs fully offline · no URL is opened or sent anywhere") }}</div>
+    </a>
+    <div class="side-bottom">
+      <div class="lang" role="group" aria-label="{{ _('Interface language') }}">
+        {% for code, name in langs.items() %}
+        <a href="/lang/{{ code }}" class="{{ 'on' if code == lang }}" title="{{ name }}" lang="{{ code }}">{{ {'en':'EN','ru':'RU','kk':'ҚАЗ'}[code] }}</a>
+        {% endfor %}
+      </div>
+      <button class="theme-btn" type="button" id="themeBtn" aria-label="{{ _('Switch light / dark theme') }}" title="{{ _('Switch light / dark theme') }}">
+        <svg class="i-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a6.6 6.6 0 0 0 10.5 10.5z"/></svg>
+      </button>
+    </div>
+  </aside>
+  <div class="side-backdrop" data-menu-close></div>
+
+  <div class="main-col">
+    <header class="mobilebar">
+      <button class="icon-btn" type="button" aria-label="Menu" id="menuBtn">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <a class="brand" href="/"><span class="brand-name">Phish<b>Lens</b></span></a>
+      <span></span>
+    </header>
+    <main>
+    {% block content %}{% endblock %}
+    </main>
+    <footer class="foot">
+      <div class="wrap">
+        <span>{{ _("footer.project") }}</span>
+        <span class="muted">{{ _("Runs fully offline · no URL is opened or sent anywhere") }}</span>
+      </div>
+    </footer>
+  </div>
+</div>
+<script>
+  (function () {
+    var root = document.documentElement;
+    document.getElementById("themeBtn").addEventListener("click", function () {
+      var t = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", t);
+      try { localStorage.setItem("pl-theme", t); } catch (e) {}
+      window.dispatchEvent(new CustomEvent("pl-theme", { detail: t }));
+    });
+    var body = document.body;
+    document.getElementById("menuBtn").addEventListener("click", function () { body.classList.add("menu-open"); });
+    document.querySelectorAll("[data-menu-close]").forEach(function (b) {
+      b.addEventListener("click", function () { body.classList.remove("menu-open"); });
+    });
+  })();
+</script>
+{% block scripts %}{% endblock %}
+</body>
+</html>

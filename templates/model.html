@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Model") }}{% endblock %}
+{% macro pct(x) %}{% if x is none %}-{% else %}{{ "%.2f"|format(x * 100) }} %{% endif %}{% endmacro %}
+{% macro cmp(a, b, lower=False) %}
+  {% if a is none or b is none %}<td>-</td><td>-</td><td></td>
+  {% else %}{% set d = (b - a) * 100 %}{% set good = (d < 0) if lower else (d > 0) %}
+  <td>{{ pct(a) }}</td><td><b>{{ pct(b) }}</b></td>
+  <td class="small {{ 'up' if good and d|abs >= 0.005 else ('down' if d|abs >= 0.005 else 'muted') }}">{{ "%+.2f"|format(d) }}</td>{% endif %}
+{% endmacro %}
+{% block content %}
+<section class="wrap page-head">
+  <h2>{{ _("Model") }}</h2>
+  <p>{{ _("model.lead")|safe }}</p>
+</section>
+<section class="wrap">
+  <div class="grid-4" style="margin-bottom:18px">
+    <div class="kpi"><b>{{ current.model }}</b><span>{{ _("Active model") }}</span></div>
+    <div class="kpi"><b>{{ info.trained or "-" }}</b><span>{{ _("Trained") }}</span></div>
+    <div class="kpi"><b>{{ "{:,}".format(info.n_train_urls or 0).replace(",", " ") }}</b><span>{{ _("Training URLs (before augmentation)") }}</span></div>
+    <div class="kpi"><b>{{ current.data_until or "2026-09-22" }}</b><span>{{ _("Phishing data up to") }}</span></div>
+  </div>
+  {% if pinned %}<div class="error">{{ _("model.pinned") }}</div>{% endif %}
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>{{ _("Fresh phishing feed") }}</h3>
+      <p class="muted small">{{ _("model.feed.lead")|safe }}</p>
+      <div class="grid-2 mini-kpis">
+        <div><b id="fTotal">{{ "{:,}".format(feed.total).replace(",", " ") }}</b><span class="muted small">{{ _("dated URLs in the store") }}</span></div>
+        <div><b>{{ feed.newest or "-" }}</b><span class="muted small">{{ _("newest entry (UTC)") }}</span></div>
+      </div>
+      <div class="row-actions"><button class="ghost" id="bSync" {{ 'disabled' if job.running or pinned }}>{{ _("Update the feed") }}</button></div>
+    </div>
+    <div class="card">
+      <h3>{{ _("Retrain on fresh phishing") }}</h3>
+      <p class="muted small">{{ _("model.train.lead")|safe }}</p>
+      <div class="row-actions">
+        <button class="btn" id="bTrain" {{ 'disabled' if job.running or pinned }}>{{ _("Start retraining") }}</button>
+        {% if current.previous %}<button class="ghost" id="bBack" {{ 'disabled' if job.running or pinned }}>{{ _("Return to {m}")|replace("{m}", current.previous) }}</button>{% endif %}
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="jobCard" {{ '' if job.running or job.kind else 'hidden' }}>
+    <div class="viz-title"><b>{{ _("Progress") }}</b> <span class="muted small" id="jState"></span></div>
+    <pre class="joblog"><code id="jLog">{{ job.log }}</code></pre>
+  </div>
+
+  {% if reports %}{% set r = reports[0] %}{% set R = r.results %}
+  <div class="card">
+    <h3>{{ _("Last retraining") }}: {{ r.name }} <span class="pill {{ 'minimal' if r.accepted else 'high' }}">{{ _("accepted") if r.accepted else _("rejected") }}</span></h3>
+    <p class="muted small">{{ _("model.report.lead")|replace("{cut}", r.cutoff)|replace("{from}", r.holdout_from)|replace("{cur}", r.current)|safe }}</p>
+    <div class="table-wrap"><table class="cmp">
+      <tr><th>{{ _("Measure") }}</th><th>{{ r.current }}</th><th>{{ r.name }}</th><th>{{ _("Change, pp") }}</th><th>{{ _("Check") }}</th></tr>
+      <tr><td>{{ _("Fresh phishing detected") }} <span class="muted small">(n = {{ R.fresh.n }})</span></td>{{ cmp(R.fresh.current.recall, R.fresh.candidate.recall) }}
+        <td>{{ '✓' if r.checks.fresh_recall else '✗' }}</td></tr>
+      <tr><td>{{ _("… on domains never seen in training") }} <span class="muted small">(n = {{ R.fresh.n_unseen_domains }})</span></td>{{ cmp(R.fresh.current.recall_unseen, R.fresh.candidate.recall_unseen) }}<td></td></tr>
+      <tr><td>{{ _("Test split: accuracy") }}</td>{{ cmp(R.E3.current.accuracy, R.E3.candidate.accuracy) }}<td></td></tr>
+      <tr><td>{{ _("Test split: phishing detected") }}</td>{{ cmp(R.E3.current.recall, R.E3.candidate.recall) }}<td></td></tr>
+      <tr><td>{{ _("Test split: false positives") }}</td>{{ cmp(R.E3.current.fpr, R.E3.candidate.fpr, True) }}<td>{{ '✓' if r.checks.e3_fpr and r.checks.get('anchor_e3_fpr', True) else '✗' }}</td></tr>
+      <tr><td>{{ _("Counterfactual Flip Rate") }}</td>{{ cmp(R.CFR.current.all, R.CFR.candidate.all, True) }}<td>{{ '✓' if r.checks.cfr else '✗' }}</td></tr>
+      {% if R.E14 %}<tr><td>{{ _("False alarms on links from real pages") }} <span class="muted small">(n = {{ R.E14.n }})</span></td>{{ cmp(R.E14.current.false_alarms, R.E14.candidate.false_alarms, True) }}<td>{{ '✓' if r.checks.e14 and r.checks.get('anchor_e14', True) else '✗' }}</td></tr>{% endif %}
+    </table></div>
+    <p class="muted small">{{ _("model.gate")|safe }}</p>
+  </div>
+  {% if reports|length > 1 %}
+  <div class="card">
+    <h3>{{ _("Earlier updates") }}</h3>
+    <div class="table-wrap"><table>
+      <tr><th>{{ _("Date") }}</th><th>{{ _("Model") }}</th><th>{{ _("Fresh phishing") }}</th><th>{{ _("False positives") }}</th><th></th></tr>
+      {% for x in reports[1:] %}
+      <tr><td>{{ x.date }}</td><td>{{ x.name }}</td><td>{{ pct(x.results.fresh.current.recall) }} → {{ pct(x.results.fresh.candidate.recall) }}</td>
+        <td>{{ pct(x.results.E3.current.fpr) }} → {{ pct(x.results.E3.candidate.fpr) }}</td>
+        <td><span class="pill {{ 'minimal' if x.accepted else 'high' }}">{{ _("accepted") if x.accepted else _("rejected") }}</span></td></tr>
+      {% endfor %}
+    </table></div>
+  </div>
+  {% endif %}
+  {% endif %}
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='model.js') }}"></script>{% endblock %}

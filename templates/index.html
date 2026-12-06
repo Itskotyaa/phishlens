@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Analyzer") }}{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="wrap">
+    <h1>{{ _("Is this link a phishing trap?") }}</h1>
+    <p class="lead">{{ _("index.lead")|safe }}</p>
+    <form id="form" class="searchbox" autocomplete="off">
+      <input id="url" name="url" type="text" spellcheck="false" placeholder="{{ _('Paste a URL, e.g. http://paypal.com.secure-login.info/verify') }}" autofocus>
+      <button type="submit" id="go">{{ _("Analyze") }}</button>
+    </form>
+    <div class="examples">
+      <span class="muted">{{ _("Try:") }}</span>
+      <button class="chip" data-u="https://www.paypal.com/myaccount/summary">{{ _("paypal.com (real)") }}</button>
+      <button class="chip" data-u="http://paypal.com.account-verify.support-center.xyz/signin/webscr?cmd=_login">{{ _("paypal subdomain trick") }}</button>
+      <button class="chip" data-u="https://microsoft-365-authentication.firebaseapp.com/login.html">{{ _("microsoft on firebase") }}</button>
+      <button class="chip" data-u="https://kaspl.kz/bank/login">{{ _("kaspl.kz (typo)") }}</button>
+      <button class="chip" data-u="https://xn--pypal-4ve.com/">{{ _("IDN homoglyph") }}</button>
+      <button class="chip" data-u="https://github.com/login">github.com/login</button>
+      <button class="chip" data-u="https://en.wikipedia.org/wiki/Astana">wikipedia</button>
+      <button class="chip" data-u="https://secure-halyk-bank-online.com/kz/auth">{{ _("halyk look-alike") }}</button>
+      <button class="chip" data-u="http://192.168.14.2/~admin/chase/online/logon.php">{{ _("IP + brand") }}</button>
+    </div>
+  </div>
+</section>
+
+<section class="wrap intro" id="intro">
+  <div class="intro-head">
+    <h2>{{ _("How it works") }}</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <span class="step-n">1</span>
+      <div><h3>{{ _("step.parse.t") }}</h3><p>{{ _("step.parse.d") }}</p></div>
+    </div>
+    <div class="step">
+      <span class="step-n">2</span>
+      <div><h3>{{ _("step.models.t") }}</h3><p>{{ _("step.models.d") }}</p></div>
+    </div>
+    <div class="step">
+      <span class="step-n">3</span>
+      <div><h3>{{ _("step.alarms.t") }}</h3><p>{{ _("step.alarms.d") }}</p></div>
+    </div>
+  </div>
+
+  <div class="intro-grid">
+    <div class="card">
+      <div class="card-head">
+        <h3>{{ _("Recent checks") }}</h3>
+        <a class="small" href="/history">{{ _("All history") }} →</a>
+      </div>
+      {% if recent %}
+      <div class="rc-list">
+        {% for ts, url, p, verdict in recent %}
+        {% set cls = 'ph' if verdict == 'Phishing' else ('un' if verdict == 'Uncertain' else 'ok') %}
+        <button type="button" class="rc-row" data-u="{{ url }}" title="{{ url }}">
+          <span class="rc-badge {{ cls }}">{{ _(verdict) }}</span>
+          <span class="rc-url mono">{{ url }}</span>
+          <span class="rc-p">{{ (p * 100)|round|int }}%</span>
+          <span class="rc-ts muted">{{ ts[5:16]|replace('T', ' ') }}</span>
+        </button>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="rc-empty muted">{{ _("Your recent checks will appear here.") }}</div>
+      {% endif %}
+    </div>
+    <div class="card model-card">
+      <div class="card-head">
+        <h3>{{ _("Model") }}</h3>
+        <a class="small" href="/model">{{ _("Model details") }} →</a>
+      </div>
+      <div class="mini-kpis">
+        <div><b>{{ "{:,}".format(model_info.n_train_urls or 0).replace(",", " ") }}</b><span>{{ _("Training URLs (before augmentation)") }}</span></div>
+        <div><b>{{ model_info.trained or "-" }}</b><span>{{ _("Trained") }}</span></div>
+        <div><b>{{ totals[0] }}</b><span>{{ _("Checks in history") }}</span></div>
+        <div><b class="red">{{ totals[1] }}</b><span>{{ _("Phishing found") }}</span></div>
+      </div>
+      <div class="model-flags">
+        <span class="flag"><i class="dot {{ 'on' if use_reputation else 'off' }}"></i>{{ _("Reputation layer on") if use_reputation else _("Reputation layer off") }}</span>
+        <span class="flag"><i class="dot on"></i>{{ _("Decision threshold") }} {{ "%.2f"|format(threshold) }}</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="result" hidden>
+  <div class="grid-top">
+    <div class="card verdict" id="verdictCard">
+      <div class="gauge">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="g-bg"/><circle cx="60" cy="60" r="50" class="g-fg" id="gArc"/></svg>
+        <div class="g-text"><b id="gPct">0%</b><span>{{ _("gauge.phishing")|safe }}</span></div>
+      </div>
+      <div class="v-body">
+        <div class="v-label" id="vLabel">—</div>
+        <div class="v-risk" id="vRisk"></div>
+        <div class="v-url mono" id="vUrl"></div>
+        <div class="views">
+          <div><span>{{ _("Structural view (SSA · LightGBM)") }}</span><div class="bar"><i id="bStruct"></i></div><b id="tStruct"></b></div>
+          <div><span>{{ _("Lexical view (char n-grams · LR)") }}</span><div class="bar"><i id="bNgram"></i></div><b id="tNgram"></b></div>
+        </div>
+        <div class="muted small" id="latency"></div>
+        <div class="small fb-note" id="fbNote" hidden></div>
+        <div class="row-actions" style="margin-top:10px">
+          <button class="ghost good-act" id="notPhishBtn" type="button" hidden>✓ {{ _("This is not phishing") }}</button>
+          <button class="ghost" id="untrustBtn" type="button" hidden></button>
+          <button class="ghost" id="pdfBtn" type="button">{{ _("Download PDF report") }}</button>
+          <a class="btn ghost" id="robustLink" href="/robustness">{{ _("Test robustness →") }}</a>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h3>{{ _("Findings") }}</h3>
+      <ul class="findings" id="findings"></ul>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>{{ _("URL anatomy") }} <span class="muted small">— {{ _("structural segmentation with the Public Suffix List") }}</span></h3>
+    <div class="anatomy mono" id="anatomy"></div>
+    <div class="seg-table" id="segTable"></div>
+  </div>
+
+  <div class="card">
+    <h3>{{ _("Character evidence map") }} <span class="muted small">— {{ _("heat.subtitle")|safe }}</span></h3>
+    <div class="heat mono" id="heat"></div>
+  </div>
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>{{ _("Why? Top feature contributions") }} <span class="muted small">({{ _("SHAP values of the structural model, log-odds") }})</span></h3>
+      <div id="contrib" class="contrib"></div>
+    </div>
+    <div class="card">
+      <h3>{{ _("Structural feature profile") }}</h3>
+      <div class="tabs" id="tabs"></div>
+      <div id="featTable" class="feat-table"></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+const GROUPS = {{ groups|tojson }};
+const LABELS = {{ labels|tojson }};
+</script>
+<script src="{{ url_for('static', filename='analyzer.js') }}"></script>
+{% endblock %}

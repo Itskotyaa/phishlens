@@ -1,0 +1,48 @@
+{
+ "python": "3.13.5",
+ "platform": "Windows-11-10.0.26200-SP0",
+ "processor": "Intel64 Family 6 Model 191 Stepping 2, GenuineIntel",
+ "cpu_count": 24,
+ "ram_total_gb": 15.7,
+ "rss_start_mb": 0.0,
+ "load_s": 1.63,
+ "rss_after_load_mb": 0.0,
+ "batch_latency": {
+  "1": {
+   "median_ms": 0.66,
+   "per_url_ms": 0.657,
+   "reps": 50
+  },
+  "10": {
+   "median_ms": 4.04,
+   "per_url_ms": 0.404,
+   "reps": 50
+  },
+  "50": {
+   "median_ms": 15.62,
+   "per_url_ms": 0.312,
+   "reps": 40
+  },
+  "200": {
+   "median_ms": 31.68,
+   "per_url_ms": 0.158,
+   "reps": 10
+  },
+  "1000": {
+   "median_ms": 141.22,
+   "per_url_ms": 0.141,
+   "reps": 3
+  }
+ },
+ "all_links": {
+  "n": 12613,
+  "s": 8.15,
+  "per_url_ms": 0.646
+ },
+ "rss_peak_mb": 0.0,
+ "api_scan_40_links": {
+  "median_ms": 50.2,
+  "p95_ms": 72.4,
+  "reps": 30
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "source": "OpenPhish",
+ "date": "2026-09-27",
+ "n_feed": 300,
+ "n_unique": 300,
+ "n_exact_in_corpus": 0,
+ "n_domain_seen_in_training": 19,
+ "n_evaluated": 281,
+ "models": {
+  "P SSA-CSA (proposed)": {
+   "recall": 0.9537366548042705,
+   "ci95": [
+    0.9252669039145908,
+    0.9750889679715302
+   ],
+   "detected": 268,
+   "recall_all_unique": 0.9533333333333334
+  },
+  "B4 LightGBM (no CSA)": {
+   "recall": 0.9252669039145908,
+   "ci95": [
+    0.8932384341637011,
+    0.9537366548042705
+   ],
+   "detected": 260,
+   "recall_all_unique": 0.9233333333333333,
+   "vs_proposed": {
+    "only_proposed": 11,
+    "only_this": 3,
+    "mcnemar_exact_p": 0.057373046875
+   }
+  },
+  "R SSA-CSA + reputation layer": {
+   "recall": 0.9537366548042705,
+   "ci95": [
+    0.9252669039145908,
+    0.9750889679715302
+   ],
+   "detected": 268,
+   "recall_all_unique": 0.95,
+   "vs_proposed": {
+    "only_proposed": 0,
+    "only_this": 0,
+    "mcnemar_exact_p": 1.0
+   }
+  },
+  "D1 char-CNN": {
+   "recall": 0.9395017793594306,
+   "ci95": [
+    0.9110320284697508,
+    0.9644128113879004
+   ],
+   "detected": 264,
+   "recall_all_unique": 0.94,
+   "vs_proposed": {
+    "only_proposed": 8,
+    "only_this": 4,
+    "mcnemar_exact_p": 0.3876953125
+   }
+  },
+  "D2 char-CNN + CSA": {
+   "recall": 0.9181494661921709,
+   "ci95": [
+    0.8861209964412812,
+    0.9466192170818505
+   ],
+   "detected": 258,
+   "recall_all_unique": 0.9233333333333333,
+   "vs_proposed": {
+    "only_proposed": 14,
+    "only_this": 4,
+    "mcnemar_exact_p": 0.0308837890625
+   }
+  },
+  "H SSA-CSA + D2 (hybrid)": {
+   "recall": 0.9572953736654805,
+   "ci95": [
+    0.9323843416370107,
+    0.9786476868327402
+   ],
+   "detected": 269,
+   "recall_all_unique": 0.9566666666666667,
+   "vs_proposed": {
+    "only_proposed": 0,
+    "only_this": 1,
+    "mcnemar_exact_p": 1.0
+   }
+  }
+ },
+ "missed_by_proposed_examples": [
+  "https://instantsport.info/",
+  "https://vlp-126.com/",
+  "https://airstayroom.com/catalog/jeeff.html",
+  "https://hwarnersmagens.com/440501/",
+  "https://hwarnersmagens.com/456683/",
+  "http://www.p6.frash.org/",
+  "https://kalanacarves.com/",
+  "https://www.infraredhomepro.co.uk/",
+  "https://staking2portfolio.blogspot.com/",
+  "http://csggroupapp.com/",
+  "https://conmobilactionfr.nl/",
+  "https://www.indobet88play.com/",
+  "https://zaxacy.com/"
+ ]
+}

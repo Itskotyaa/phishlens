@@ -1,0 +1,8 @@
+{
+ "model": "e15_enriched",
+ "corpus": "corpus_e15.csv.gz",
+ "data_until": "2026-09-20",
+ "previous": null,
+ "applied": "2026-10-04T04:00:00",
+ "note": "corpus v2, BPI ownership by registered domain (features v3, 2026-10-04); previous v2 model kept as e15_enriched_v2a"
+}

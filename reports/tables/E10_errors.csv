@@ -1,0 +1,19 @@
+error_type,bucket,n,share,example_url,example_probability
+false positive,other,88,0.2933,https://www.realitymaps.app,0.545
+false positive,unnatural domain or subdomain,84,0.28,https://1xbet3.com,0.866
+false positive,long random-looking tokens in the path,29,0.0967,http://mininova.biz/download/petr-zelenka-wrong-side-up-2005-czech-comedy/65308af8cfb864321c3fdd93e3135a1ed96411c4/,0.751
+false positive,lure vocabulary in the URL,25,0.0833,https://accessacs.com,0.521
+false positive,brand token on a foreign domain,17,0.0567,https://icfesinteractivo.gov.co,0.598
+false positive,numeric identifiers in the URL,16,0.0533,https://www.en.candidates-2020.com,0.522
+false positive,shared / free hosting platform,15,0.05,http://saxson4o.blogspot.com,0.692
+false positive,long hyphenated domain name,11,0.0367,https://info-lowongan-terbaru.com,0.808
+false positive,server-side script extension in the path,9,0.03,http://musonline.com/index.php,0.533
+false positive,multi-level subdomain of a legitimate site,5,0.0167,http://kevinchampagne.mreis.mlxchange.com,0.837
+false positive,IP address host,1,0.0033,http://173.193.93.251/our_people/margaret-a-swimmer,0.75
+false negative,"bare host with a natural, brand-free name",209,0.6967,https://internet.dbs.adoserver.com,0.497
+false negative,"bare host, other",76,0.2533,http://www.evdyn.com.sg,0.11
+false negative,deep path on a compromised legitimate-looking site,10,0.0333,http://blazingblack.info/jason/wilson,0.426
+false negative,other,2,0.0067,https://paulrobb.ca/secure/john,0.233
+false negative,hosted on a brand-owned domain,1,0.0033,https://sites.google.com/view/salimkaso/,0.35
+false negative,natural-looking domain name with a path,1,0.0033,https://www.instantmobilebill.com/service/cricket-wireless-bill-pay-online,0.393
+false negative,"common TLD (.com/.org/.net), weak structural evidence",1,0.0033,https://jceska.com?utm_source=&utm_medium=&utm_campaign=&utm_content=&pxl=&pid=&levch=,0.048

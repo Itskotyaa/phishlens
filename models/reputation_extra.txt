@@ -1,0 +1,90 @@
+# Additional trusted domains for the optional reputation layer.
+# The main list (reputation.json) is built from a 2017 popularity ranking, so services that
+# became popular later are missing from it. One registered domain per line; lines starting
+# with # are ignored. Edit and restart the application to apply.
+#
+# Russia / CIS services launched or grown after 2017
+rustore.ru
+dzen.ru
+vkvideo.ru
+vkplay.ru
+vk.ru
+max.ru
+sber.ru
+sberbank.com
+tbank.ru
+megamarket.ru
+kion.ru
+wink.ru
+okko.tv
+kinopoisk.ru
+ya.ru
+2gis.ru
+2gis.kz
+yandex.kz
+rutube.ru
+dns-shop.ru
+citilink.ru
+mvideo.ru
+eldorado.ru
+lamoda.ru
+domclick.ru
+cian.ru
+tutu.ru
+aviasales.ru
+ostrovok.ru
+nalog.gov.ru
+mos.ru
+# Kazakhstan
+bcc.kz
+fortebank.com
+forte.kz
+bereke.kz
+eubank.kz
+homecredit.kz
+beeline.kz
+kcell.kz
+tele2.kz
+altel.kz
+activ.kz
+chocolife.me
+aviata.kz
+flip.kz
+sulpak.kz
+technodom.kz
+mechta.kz
+satu.kz
+arbuz.kz
+tengrinews.kz
+nur.kz
+zakon.kz
+informburo.kz
+kursiv.media
+gov.kz
+elicense.kz
+astanahub.com
+# international services that post-date the ranking
+epicgames.com
+roblox.com
+x.com
+threads.net
+kick.com
+canva.com
+stepik.org
+duolingo.com
+perplexity.ai
+deepseek.com
+huggingface.co
+kaggle.com
+glovo.com
+wolt.com
+yango.com
+indrive.com
+# Kazakhstan: education and public services missing from the ranking
+aitu.edu.kz
+platonus.kz
+univer.kz
+opiq.kz
+mektep.edu.kz
+baiterek.gov.kz
+chocotravel.com

@@ -1,0 +1,186 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Message check") }}{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h2>{{ _("Message check") }}</h2>
+  <p>{{ _("message.lead")|safe }}</p>
+</section>
+<section class="wrap">
+  <div class="mode-tabs" role="tablist">
+    <button class="mode-tab on" id="tabText" role="tab" aria-selected="true">{{ _("Message text") }}</button>
+    <button class="mode-tab" id="tabEml" role="tab" aria-selected="false">{{ _("Whole e-mail (.eml file)") }}</button>
+  </div>
+</section>
+<section class="wrap" id="modeEml" hidden>
+  <div class="card">
+    <div id="emlDrop" class="qr-drop" tabindex="0">
+      <div class="qr-drop-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="40" height="40" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+      </div>
+      <p>{{ _("Drop a saved e-mail (.eml) here or") }}</p>
+      <div class="row-actions" style="justify-content:center">
+        <label class="btn" for="emlFile">{{ _("Choose a file") }}</label>
+        <input type="file" id="emlFile" accept=".eml,message/rfc822" hidden>
+      </div>
+      <p class="muted small" style="margin-top:10px">{{ _("eml.howto")|safe }}</p>
+    </div>
+    <div class="row-actions qr-samples">
+      <span class="muted small">{{ _("Try a sample:") }}</span>
+      <button class="ghost small-btn" data-eml="phishing">{{ _("Phishing e-mail") }}</button>
+      <button class="ghost small-btn" data-eml="legitimate">{{ _("Legitimate e-mail") }}</button>
+      <span id="emlStatus" class="muted small"></span>
+    </div>
+  </div>
+  <div id="emlOut" hidden>
+    <div class="qr-summary" id="emlSummary"></div>
+    <div class="grid-top">
+      <div class="card">
+        <h3>{{ _("Sender and delivery") }}</h3>
+        <dl class="eml-head" id="emlHead"></dl>
+      </div>
+      <div class="card">
+        <h3>{{ _("Findings") }}</h3>
+        <ul class="findings" id="emlFindings"></ul>
+      </div>
+    </div>
+    <div class="card">
+      <h3>{{ _("Links in the message") }} <span class="muted small" id="emlCnt"></span></h3>
+      <div class="table-wrap"><table id="emlLinks"></table></div>
+    </div>
+    <div class="card" id="emlAttCard">
+      <h3>{{ _("Attachments") }}</h3>
+      <div id="emlAtt"></div>
+    </div>
+  </div>
+</section>
+<section class="wrap" id="modeText">
+  <div class="card">
+    <textarea id="msg" placeholder="{{ _('message.placeholder') }}"></textarea>
+    <div class="row-actions">
+      <button id="run">{{ _("Check message") }}</button>
+      <button class="ghost" id="sample" type="button">{{ _("Load example") }}</button>
+      <span id="status" class="muted small"></span>
+    </div>
+  </div>
+
+  <div id="out" hidden>
+    <div class="grid-top">
+      <div class="card verdict" id="vCard">
+        <div class="gauge">
+          <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="50" class="g-bg"/><circle cx="60" cy="60" r="50" class="g-fg" id="gArc"/></svg>
+          <div class="g-text"><b id="gPct">0%</b><span>{{ _("gauge.message")|safe }}</span></div>
+        </div>
+        <div class="v-body">
+          <div class="v-label" id="vLabel">—</div>
+          <div class="v-risk" id="vRisk"></div>
+          <div class="v-url mono" id="vUrl"></div>
+          <div class="muted small" id="vMeta"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>{{ _("Social-engineering cues in the text") }}</h3>
+        <div id="signals" class="row-actions" style="margin:0;gap:6px"></div>
+        <p class="muted small" style="margin-top:10px">{{ _("message.cues") }}</p>
+      </div>
+    </div>
+    <div class="card">
+      <h3>{{ _("Message with the links highlighted") }}</h3>
+      <div id="msgView" class="mono" style="white-space:pre-wrap;word-break:break-word;font-size:13px;background:#f8fafc;border:1px solid var(--line);border-radius:10px;padding:14px"></div>
+    </div>
+    <div class="card">
+      <h3>{{ _("Links found") }} <span class="muted small" id="cnt"></span></h3>
+      <div class="table-wrap"><table id="tbl"></table></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+window.EML_L = {{ {
+  "dangerous": _("eml.overall.dangerous"), "suspicious": _("eml.overall.suspicious"), "clean": _("eml.overall.clean"),
+  "stats": _("{l} link(s) · {a} attachment(s) · {q} QR code(s) · {ms} ms"),
+  "from": _("From"), "replyTo": _("Reply-To"), "returnPath": _("Return-Path"), "subject": _("Subject"),
+  "date": _("Date"), "auth": _("Authentication"), "hops": _("Mail servers on the way"), "none": _("none"),
+  "where": _("Where"), "shown": _("Shown as"), "real": _("Real address"), "verdict": _("Verdict"), "prob": _("Probability"),
+  "src.link": _("link"), "src.text": _("text"), "src.form": _("form"), "src.attachment": _("attachment"),
+  "src.attachment_form": _("form in attachment"), "src.qr": _("QR code"),
+  "noAtt": _("No attachments."), "inline": _("picture in the message body"), "explain": _("explain →"), "reading": _("Reading the message…"),
+  "f.sender_domain_phishing": _("eml.f.sender_domain_phishing"), "f.display_name_brand": _("eml.f.display_name_brand"),
+  "f.reply_to_differs": _("eml.f.reply_to_differs"), "f.return_path_differs": _("eml.f.return_path_differs"),
+  "f.auth_fail": _("eml.f.auth_fail"), "f.auth_missing": _("eml.f.auth_missing"), "f.auth_pass": _("eml.f.auth_pass"),
+  "f.link_mismatch": _("eml.f.link_mismatch"), "f.phishing_links": _("eml.f.phishing_links"),
+  "f.elevated_links": _("eml.f.elevated_links"), "f.links_ok": _("eml.f.links_ok"),
+  "f.qr_phishing": _("eml.f.qr_phishing"), "f.qr_otpauth": _("eml.f.qr_otpauth"), "f.qr_crypto": _("eml.f.qr_crypto"),
+  "f.att_executable": _("eml.f.att_executable"), "f.att_macro": _("eml.f.att_macro"), "f.att_html": _("eml.f.att_html"),
+  "f.att_archive": _("eml.f.att_archive"), "f.att_double_ext": _("eml.f.att_double_ext"), "f.att_rtlo": _("eml.f.att_rtlo"),
+  "f.pressure": _("eml.f.pressure"), "f.remote_images": _("eml.f.remote_images"),
+  "t.sender_domain_phishing": _("Suspicious sender domain"), "t.display_name_brand": _("Brand in the sender's name"),
+  "t.reply_to_differs": _("Replies go elsewhere"), "t.return_path_differs": _("Different bounce address"),
+  "t.auth_fail": _("Sender authentication failed"), "t.auth_missing": _("No authentication results"),
+  "t.auth_pass": _("Sender authenticated"), "t.link_mismatch": _("Link text hides the real address"),
+  "t.phishing_links": _("Phishing links"), "t.elevated_links": _("Suspicious links"), "t.links_ok": _("Links look legitimate"),
+  "t.qr_phishing": _("Phishing link in a QR code"), "t.qr_otpauth": _("Two-factor secret in a QR code"),
+  "t.qr_crypto": _("Crypto payment in a QR code"), "t.att_executable": _("Executable attachment"),
+  "t.att_macro": _("Document with macros"), "t.att_html": _("Web page as an attachment"),
+  "t.att_archive": _("Archive attachment"), "t.att_double_ext": _("Double file extension"),
+  "t.att_rtlo": _("Disguised file name"), "t.pressure": _("Pressure wording"), "t.remote_images": _("Remote images")
+}|tojson }};
+</script>
+<script src="/static/eml.js"></script>
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const DEMO={{ _("message.demo")|tojson }};
+  $("sample").onclick=()=>{$("msg").value=DEMO};
+  const probColor=p=>p>=.85?"#dc2626":p>=.5?"#ea580c":p>=.2?"#d97706":"#16a34a";
+  const V=r=>r.verdict_t||r.verdict, L=r=>r.label_t||r.label;
+  $("run").onclick=async()=>{
+    const text=$("msg").value;
+    $("status").innerHTML='<span class="spinner"></span>';
+    const r=await fetch("/api/message",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text})});
+    const d=await r.json(); $("status").textContent="";
+    if(!r.ok){$("status").textContent=d.error;return}
+    $("out").hidden=false;
+    const w=d.worst;
+    const p=w?w.probability:0;
+    $("vCard").className="card verdict "+(w?w.risk.key:"minimal");
+    $("gArc").style.strokeDashoffset=314.16*(1-p); $("gArc").style.stroke=probColor(p);
+    $("gPct").textContent=(p*100).toFixed(1)+"%";
+    $("vLabel").textContent=w?(w.risk.verdict==="Phishing"?_("Phishing message"):_("No dangerous links")):_("No links found");
+    $("vLabel").className="v-label "+(w&&w.risk.verdict==="Phishing"?"bad":"good");
+    $("vRisk").textContent=w?L(w.risk):"—"; $("vRisk").className="v-risk "+(w?w.risk.key:"minimal");
+    $("vUrl").textContent=w?w.url:"—";
+    $("vMeta").textContent=_("{n} link(s) and {s} sender domain(s) checked",{n:d.n_links,s:d.n_senders});
+    const sg=$("signals"); sg.innerHTML="";
+    (d.signals.length?d.signals:[_("no obvious pressure wording")]).forEach(x=>{
+      const s=document.createElement("span"); s.className="pill "+(d.signals.length?"elevated":"minimal"); s.textContent=x; sg.append(s)});
+    const mv=$("msgView"); mv.innerHTML="";
+    let pos=0;
+    d.results.slice().sort((a,b)=>a.start-b.start).forEach(x=>{
+      if(x.start>pos) mv.append(document.createTextNode(d.text.slice(pos,x.start)));
+      const a=document.createElement("a"); a.href="/?u="+encodeURIComponent(x.url); a.target="_blank";
+      a.textContent=d.text.slice(x.start,x.end);
+      a.style.background=x.probability>=.5?"rgba(220,38,38,.18)":"rgba(22,163,74,.18)";
+      a.style.borderBottom="2px solid "+probColor(x.probability); a.style.color="inherit"; a.style.padding="1px 2px";
+      a.title=(x.probability*100).toFixed(1)+"% "+_("phishing probability");
+      mv.append(a); pos=x.end;
+    });
+    mv.append(document.createTextNode(d.text.slice(pos)));
+    const t=$("tbl"); t.innerHTML=""; $("cnt").textContent="("+d.n_links+")";
+    const h=document.createElement("tr"); [_("#"),_("URL"),_("Verdict"),_("Probability"),""].forEach((x,i)=>{
+      const th=document.createElement("th"); th.textContent=x; if(i===3)th.className="num"; h.append(th)}); t.append(h);
+    d.results.forEach((x,i)=>{
+      const tr=document.createElement("tr");
+      const c=(txt,cls)=>{const td=document.createElement("td");td.textContent=txt;if(cls)td.className=cls;tr.append(td);return td};
+      c(i+1,"muted");
+      const uc=c(x.url,"url-cell");
+      if(x.sender){const b=document.createElement("div");b.className="muted small";b.textContent=_("sender domain of {raw}",{raw:x.raw});uc.append(b)}
+      const v=c(""); const pill=document.createElement("span"); pill.className="pill "+x.risk.key; pill.textContent=V(x.risk); v.append(pill);
+      c((x.probability*100).toFixed(1)+"%","num");
+      const td=document.createElement("td"); const a=document.createElement("a");
+      a.href="/?u="+encodeURIComponent(x.url); a.target="_blank"; a.textContent=_("explain →"); td.append(a); tr.append(td);
+      t.append(tr)});
+  };
+})();
+</script>
+{% endblock %}

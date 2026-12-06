@@ -1,0 +1,750 @@
+{
+ "created": "2026-10-04 00:26",
+ "E6_significance": {
+  "ci": {
+   "P SSA-CSA (proposed)": {
+    "accuracy": [
+     0.9487,
+     0.94784,
+     0.94957
+    ],
+    "f1": [
+     0.95006,
+     0.9492,
+     0.95093
+    ],
+    "roc_auc": [
+     0.98387,
+     0.98347,
+     0.98428
+    ]
+   },
+   "B4 LightGBM-G1G2": {
+    "accuracy": [
+     0.9467,
+     0.94584,
+     0.94758
+    ],
+    "f1": [
+     0.94861,
+     0.94773,
+     0.94948
+    ],
+    "roc_auc": [
+     0.98631,
+     0.98596,
+     0.9867
+    ]
+   },
+   "A1 w/o CSA": {
+    "accuracy": [
+     0.97211,
+     0.97146,
+     0.97281
+    ],
+    "f1": [
+     0.9732,
+     0.97255,
+     0.97389
+    ],
+    "roc_auc": [
+     0.99478,
+     0.99458,
+     0.995
+    ]
+   }
+  },
+  "mcnemar": {
+   "P vs B4": {
+    "b": 7970,
+    "c": 7496,
+    "chi2": 14.466,
+    "p_value": 0.0001427
+   },
+   "P vs A1": {
+    "b": 1030,
+    "c": 6517,
+    "chi2": 3987.836,
+    "p_value": 0.0
+   }
+  }
+ },
+ "E7_calibration": {
+  "brier": 0.04049,
+  "ece": 0.00399,
+  "reliability": [
+   {
+    "bin": 0.05,
+    "n": 87758,
+    "conf": 0.0311,
+    "freq": 0.0339
+   },
+   {
+    "bin": 0.15,
+    "n": 16402,
+    "conf": 0.1405,
+    "freq": 0.1292
+   },
+   {
+    "bin": 0.25,
+    "n": 6525,
+    "conf": 0.2442,
+    "freq": 0.2204
+   },
+   {
+    "bin": 0.35,
+    "n": 3693,
+    "conf": 0.3464,
+    "freq": 0.3276
+   },
+   {
+    "bin": 0.45,
+    "n": 2523,
+    "conf": 0.4479,
+    "freq": 0.438
+   },
+   {
+    "bin": 0.55,
+    "n": 2121,
+    "conf": 0.5492,
+    "freq": 0.5398
+   },
+   {
+    "bin": 0.65,
+    "n": 2160,
+    "conf": 0.6515,
+    "freq": 0.6648
+   },
+   {
+    "bin": 0.75,
+    "n": 2356,
+    "conf": 0.7521,
+    "freq": 0.7857
+   },
+   {
+    "bin": 0.85,
+    "n": 3572,
+    "conf": 0.8543,
+    "freq": 0.8673
+   },
+   {
+    "bin": 0.95,
+    "n": 107404,
+    "conf": 0.9945,
+    "freq": 0.9953
+   }
+  ],
+  "threshold_default": {
+   "accuracy": 0.9484,
+   "precision": 0.97233,
+   "recall": 0.9281,
+   "f1": 0.9497,
+   "fpr": 0.02917,
+   "fnr": 0.0719,
+   "n": 164334,
+   "threshold": 0.5,
+   "roc_auc": 0.98383,
+   "pr_auc": 0.98833
+  },
+  "threshold_fpr1": {
+   "accuracy": 0.94214,
+   "precision": 0.98843,
+   "recall": 0.9003,
+   "f1": 0.94231,
+   "fpr": 0.01164,
+   "fnr": 0.0997,
+   "n": 164334,
+   "threshold": 0.74541,
+   "roc_auc": 0.98383,
+   "pr_auc": 0.98833,
+   "chosen_on": "validation domains (30 %)"
+  },
+  "threshold_fpr05": {
+   "accuracy": 0.93054,
+   "precision": 0.99446,
+   "recall": 0.87251,
+   "f1": 0.92951,
+   "fpr": 0.00537,
+   "fnr": 0.12749,
+   "n": 164334,
+   "threshold": 0.88048,
+   "roc_auc": 0.98383,
+   "pr_auc": 0.98833
+  },
+  "thresholds": {
+   "fpr1": 0.7454,
+   "fpr05": 0.8805
+  }
+ },
+ "E9_adversarial": {
+  "n": 40000,
+  "baseline_recall": {
+   "P SSA-CSA (proposed)": 0.9266,
+   "B4 LightGBM-G1G2": 0.9365,
+   "A1 w/o CSA": 0.96308
+  },
+  "attacks": {
+   "A1 add www": {
+    "changed_share": 0.6439,
+    "P SSA-CSA (proposed)": 0.92448
+   },
+   "A2 switch to HTTPS": {
+    "changed_share": 0.3529,
+    "P SSA-CSA (proposed)": 0.9265
+   },
+   "A3 append benign path": {
+    "changed_share": 1.0,
+    "P SSA-CSA (proposed)": 0.93217
+   },
+   "A4 move to .com": {
+    "changed_share": 0.7189,
+    "P SSA-CSA (proposed)": 0.84903
+   },
+   "A5 remove lure words": {
+    "changed_share": 0.1203,
+    "P SSA-CSA (proposed)": 0.92248
+   },
+   "A6 neutral domain label": {
+    "changed_share": 0.9929,
+    "P SSA-CSA (proposed)": 0.865
+   },
+   "A7 all combined": {
+    "changed_share": 1.0,
+    "P SSA-CSA (proposed)": 0.5838
+   }
+  },
+  "baseline_B4_attacks": {
+   "n": 40000,
+   "baseline_recall": 0.9365,
+   "attacks": {
+    "A1 add www": 0.9557,
+    "A2 switch to HTTPS": 0.8888,
+    "A3 append benign path": 0.98493,
+    "A4 move to .com": 0.7676,
+    "A5 remove lure words": 0.9357,
+    "A6 neutral domain label": 0.88118,
+    "A7 all combined": 0.9812
+   }
+  }
+ },
+ "E10_errors": {
+  "n_fp": 3183,
+  "n_fn": 8850,
+  "fp_rate": 0.02862,
+  "fn_rate": 0.07179,
+  "fp_buckets": [
+   {
+    "bucket": "other",
+    "n": 88,
+    "share": 0.2933,
+    "examples": [
+     {
+      "url": "https://www.realitymaps.app",
+      "p": 0.545,
+      "source": "phiusiil"
+     },
+     {
+      "url": "https://zappos.com/sweaters",
+      "p": 0.536,
+      "source": "dmoz_good"
+     },
+     {
+      "url": "https://soft-com.biz",
+      "p": 0.514,
+      "source": "top_domains"
+     },
+     {
+      "url": "http://desivideonetwork.com/related/tag/s5wyul91k/",
+      "p": 0.549,
+      "source": "dmoz_good"
+     }
+    ]
+   },
+   {
+    "bucket": "unnatural domain or subdomain",
+    "n": 84,
+    "share": 0.28,
+    "examples": [
+     {
+      "url": "https://1xbet3.com",
+      "p": 0.866,
+      "source": "top_domains"
+     },
+     {
+      "url": "https://clickzxc.com",
+      "p": 0.593,
+      "source": "top_domains"
+     },
+     {
+      "url": "https://zgsydw.com",
+      "p": 0.665,
+      "source": "top_domains"
+     },
+     {
+      "url": "https://plnkr.co",
+      "p": 0.631,
+      "source": "top_domains"
+     }
+    ]
+   },
+   {
+    "bucket": "long random-looking tokens in the path",
+    "n": 29,
+    "share": 0.0967,
+    "examples": [
+     {
+      "url": "http://mininova.biz/download/petr-zelenka-wrong-side-up-2005-czech-comedy/65308af8cfb864321c3fdd93e3135a1ed96411c4/",
+      "p": 0.751,
+      "source": "dmoz_good"
+     },
+     {
+      "url": "http://dryicesource.com/dryiceblasting/blasting-seminars-g.php",
+      "p": 0.664,
+      "source": "dmoz_good"
+     },
+     {
+      "url": "https://pirs.si/en/products-and-services/e55bda53-7e3e-413c-8da3-9358d4cc0dd0",
+      "p": 0.763,
+      "source": "dmoz_good"
+     },
+     {
+      "url": "http://fl-tampa.doctors.at/dr/laurie-woloshen-drlaurieannwoloshendc",
+      "p": 0.87,
+      "source": "dmoz_good"
+     }
+    ]
+   },
+   {
+    "bucket": "lure vocabulary in the URL",
+    "n": 25,
+    "share": 0.0833,
+    "examples": [
+     {
+      "url": "https://accessacs.com",
+      "p": 0.521,
+      "source": "top_domains"
+     },
+     {
+      "url": "https://securesignupoffers.org",
+      "p": 0.551,
+      "source": "top_domains"
+     },
+     {
+      "url": "https://oauth.net",
+      "p": 0.843,
+      "source": "top_domains"
+     },
+     {
+      "url": "https://createaaccount.com",
+      "p": 0.519,
+      "source": "top_domains"
+     }
+    ]
+   },
+   {
+    "bucket": "brand token on a foreign domain",
+    "n": 17,
+    "share": 0.0567,
+    "examples": [
+     {
+      "url": "https://icfesinteractivo.gov.co",
+      "p": 0.598,
+      "source": "top_domains"
+     },
+     {
+      "url": "https://easybookingz.com",
+      "p": 0.539,
+      "source": "top_domains"
+     },
+     {
+      "url": "https://peopleofwalmart.com/222",
+      "p": 0.675,
+      "source": "dmoz_good"
+     },
+     {
+      "url": "https://galaxys-team.fr",
+      "p": 0.571,
+      "source": "top_domains"
+     }
+    ]
+   },
+   {
+    "bucket": "numeric identifiers in the URL",
+    "n": 16,
+    "share": 0.0533,
+    "examples": [
+     {
+      "url": "https://www.en.candidates-2020.com",
+      "p": 0.522,
+      "source": "phiusiil"
+     },
+     {
+      "url": "http://letras.terra.com.br/beyonce/1350412/",
+      "p": 0.848,
+      "source": "dmoz_good"
+     },
+     {
+      "url": "http://extratorrent.cc/torrent/4190441/%5BHorribleSubs%5D+Gintama+2015+-+06+%5B271%5D+%5B720p%5D.mkv.html",
+      "p": 0.529,
+      "source": "iscx_benign"
+     },
+     {
+      "url": "https://modelmayhem.com/1740598",
+      "p": 0.55,
+      "source": "dmoz_good"
+     }
+    ]
+   },
+   {
+    "bucket": "shared / free hosting platform",
+    "n": 15,
+    "share": 0.05,
+    "examples": [
+     {
+      "url": "http://saxson4o.blogspot.com",
+      "p": 0.692,
+      "source": "dmoz_good"
+     },
+     {
+      "url": "https://nfshost.com",
+      "p": 0.565,
+      "source": "top_domains"
+     },
+     {
+      "url": "https://banffmoraynairncc.blogspot.com",
+      "p": 0.607,
+      "source": "dmoz_good"
+     },
+     {
+      "url": "http://timbers107.blogspot.com",
+      "p": 0.677,
+      "source": "dmoz_good"
+     }
+    ]
+   },
+   {
+    "bucket": "long hyphenated domain name",
+    "n": 11,
+    "share": 0.0367,
+    "examples": [
+     {
+      "url": "https://info-lowongan-terbaru.com",
+      "p": 0.808,
+      "source": "top_domains"
+     },
+     {
+      "url": "https://shijonawate-aeonmall.com",
+      "p": 0.709,
+      "source": "top_domains"
+     },
+     {
+      "url": "https://globalsuccesssolution.com",
+      "p": 0.654,
+      "source": "top_domains"
+     },
+     {
+      "url": "https://japaneseguesthouses.com/db/okinawa/",
+      "p": 0.626,
+      "source": "dmoz_good"
+     }
+    ]
+   },
+   {
+    "bucket": "server-side script extension in the path",
+    "n": 9,
+    "share": 0.03,
+    "examples": [
+     {
+      "url": "http://musonline.com/index.php",
+      "p": 0.533,
+      "source": "dmoz_good"
+     },
+     {
+      "url": "https://thinkkc.com/AboutKCADC/board/board.php",
+      "p": 0.627,
+      "source": "dmoz_good"
+     },
+     {
+      "url": "https://festivalpolonais.com/en/about.php",
+      "p": 0.569,
+      "source": "dmoz_good"
+     },
+     {
+      "url": "http://shieldsharney.com/ourpeople/index.php",
+      "p": 0.662,
+      "source": "dmoz_good"
+     }
+    ]
+   },
+   {
+    "bucket": "multi-level subdomain of a legitimate site",
+    "n": 5,
+    "share": 0.0167,
+    "examples": [
+     {
+      "url": "http://kevinchampagne.mreis.mlxchange.com",
+      "p": 0.837,
+      "source": "dmoz_good"
+     },
+     {
+      "url": "https://www.dnipro.libr.dp.ua",
+      "p": 0.688,
+      "source": "phiusiil"
+     },
+     {
+      "url": "https://www.loja.sinestese.com.br",
+      "p": 0.566,
+      "source": "phiusiil"
+     },
+     {
+      "url": "https://sherbrooke.qc.house.info",
+      "p": 0.572,
+      "source": "dmoz_good"
+     }
+    ]
+   },
+   {
+    "bucket": "IP address host",
+    "n": 1,
+    "share": 0.0033,
+    "examples": [
+     {
+      "url": "http://173.193.93.251/our_people/margaret-a-swimmer",
+      "p": 0.75,
+      "source": "dmoz_good"
+     }
+    ]
+   }
+  ],
+  "fn_buckets": [
+   {
+    "bucket": "bare host with a natural, brand-free name",
+    "n": 209,
+    "share": 0.6967,
+    "examples": [
+     {
+      "url": "https://internet.dbs.adoserver.com",
+      "p": 0.497,
+      "source": "openphish2025"
+     },
+     {
+      "url": "https://www.jobcandmy.com",
+      "p": 0.157,
+      "source": "phishdb2026"
+     },
+     {
+      "url": "http://www.skyta.net",
+      "p": 0.044,
+      "source": "phiusiil"
+     },
+     {
+      "url": "http://www.thatip.com",
+      "p": 0.032,
+      "source": "phiusiil"
+     }
+    ]
+   },
+   {
+    "bucket": "bare host, other",
+    "n": 76,
+    "share": 0.2533,
+    "examples": [
+     {
+      "url": "http://www.evdyn.com.sg",
+      "p": 0.11,
+      "source": "phiusiil"
+     },
+     {
+      "url": "http://www.2q3b.com",
+      "p": 0.338,
+      "source": "phiusiil"
+     },
+     {
+      "url": "https://yfc22.net",
+      "p": 0.357,
+      "source": "openphish2025"
+     },
+     {
+      "url": "http://id-r35dx.com",
+      "p": 0.356,
+      "source": "openphish2026"
+     }
+    ]
+   },
+   {
+    "bucket": "deep path on a compromised legitimate-looking site",
+    "n": 10,
+    "share": 0.0333,
+    "examples": [
+     {
+      "url": "http://blazingblack.info/jason/wilson",
+      "p": 0.426,
+      "source": "phishdb2026"
+     },
+     {
+      "url": "http://lum4.com/carrefour/fr/",
+      "p": 0.188,
+      "source": "phishtank2020"
+     },
+     {
+      "url": "https://www.optininc.com/2023/earthcore/mix",
+      "p": 0.278,
+      "source": "phishdb2026"
+     },
+     {
+      "url": "http://cecodug.org/proposaldocuments/reviewdocs",
+      "p": 0.419,
+      "source": "phishdb2026"
+     }
+    ]
+   },
+   {
+    "bucket": "other",
+    "n": 2,
+    "share": 0.0067,
+    "examples": [
+     {
+      "url": "https://paulrobb.ca/secure/john",
+      "p": 0.233,
+      "source": "phishdb2026"
+     },
+     {
+      "url": "https://gogov.ru/services/reg-rf-temp",
+      "p": 0.397,
+      "source": "phishtank2020"
+     }
+    ]
+   },
+   {
+    "bucket": "hosted on a brand-owned domain",
+    "n": 1,
+    "share": 0.0033,
+    "examples": [
+     {
+      "url": "https://sites.google.com/view/salimkaso/",
+      "p": 0.35,
+      "source": "phiusiil"
+     }
+    ]
+   },
+   {
+    "bucket": "natural-looking domain name with a path",
+    "n": 1,
+    "share": 0.0033,
+    "examples": [
+     {
+      "url": "https://www.instantmobilebill.com/service/cricket-wireless-bill-pay-online",
+      "p": 0.393,
+      "source": "openphish2026"
+     }
+    ]
+   },
+   {
+    "bucket": "common TLD (.com/.org/.net), weak structural evidence",
+    "n": 1,
+    "share": 0.0033,
+    "examples": [
+     {
+      "url": "https://jceska.com?utm_source=&utm_medium=&utm_campaign=&utm_content=&pxl=&pid=&levch=",
+      "p": 0.048,
+      "source": "phiusiil"
+     }
+    ]
+   }
+  ]
+ },
+ "E8_copies": {
+  "m=1": {
+   "accuracy": 0.94505,
+   "precision": 0.97006,
+   "recall": 0.92399,
+   "f1": 0.94646,
+   "fpr": 0.03161,
+   "fnr": 0.07601,
+   "n": 234514,
+   "threshold": 0.5,
+   "roc_auc": 0.98176,
+   "pr_auc": 0.98699,
+   "cfr": 0.07296
+  },
+  "m=2": {
+   "accuracy": 0.94536,
+   "precision": 0.97049,
+   "recall": 0.92416,
+   "f1": 0.94676,
+   "fpr": 0.03114,
+   "fnr": 0.07584,
+   "n": 234514,
+   "threshold": 0.5,
+   "roc_auc": 0.98202,
+   "pr_auc": 0.98716,
+   "cfr": 0.07156
+  },
+  "m=4": {
+   "accuracy": 0.94556,
+   "precision": 0.97372,
+   "recall": 0.9213,
+   "f1": 0.94679,
+   "fpr": 0.02755,
+   "fnr": 0.0787,
+   "n": 234514,
+   "threshold": 0.5,
+   "roc_auc": 0.98221,
+   "pr_auc": 0.98728,
+   "cfr": 0.06788
+  },
+  "m=0 (no CSA)": {
+   "accuracy": 0.96882,
+   "precision": 0.98072,
+   "recall": 0.95956,
+   "f1": 0.97002,
+   "fpr": 0.02091,
+   "fnr": 0.04044,
+   "n": 234514,
+   "threshold": 0.5,
+   "roc_auc": 0.99384,
+   "pr_auc": 0.99534,
+   "cfr": 0.33407
+  }
+ },
+ "E5_temporal": {
+  "train_n": 661888,
+  "test_n": 179261,
+  "proposed": {
+   "accuracy": 0.95992,
+   "precision": 0.97355,
+   "recall": 0.91936,
+   "f1": 0.94568,
+   "fpr": 0.01527,
+   "fnr": 0.08064,
+   "n": 179261,
+   "threshold": 0.5,
+   "roc_auc": 0.98836,
+   "pr_auc": 0.98611
+  },
+  "baseline_B4": {
+   "accuracy": 0.93005,
+   "precision": 0.96909,
+   "recall": 0.84255,
+   "f1": 0.9014,
+   "fpr": 0.01643,
+   "fnr": 0.15745,
+   "n": 179261,
+   "threshold": 0.5,
+   "roc_auc": 0.97882,
+   "pr_auc": 0.97391
+  },
+  "E3_model_same_test": {
+   "accuracy": 0.96566,
+   "precision": 0.95335,
+   "recall": 0.9563,
+   "f1": 0.95482,
+   "fpr": 0.02862,
+   "fnr": 0.0437,
+   "n": 179261,
+   "threshold": 0.5,
+   "roc_auc": 0.99172,
+   "pr_auc": 0.99011
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Integration") }}{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h2>{{ _("Integration") }}</h2>
+  <p>{{ _("integrate.lead") }}</p>
+</section>
+
+<section class="wrap">
+  <div class="card">
+    <h3>{{ _("Browser extension") }}</h3>
+    <p class="muted">{{ _("integrate.ext") }}</p>
+    <p><a class="btn" href="/extension/phishlens-extension.zip">{{ _("Download the extension") }}</a></p>
+    <ol class="steps">
+      <li>{{ _("integrate.step1")|safe }}</li>
+      <li>{{ _("integrate.step2")|safe }}</li>
+      <li>{{ _("integrate.step3")|safe }}</li>
+      <li>{{ _("integrate.step4")|safe }}</li>
+    </ol>
+    <p class="muted">{{ _("integrate.browsers")|safe }}</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="card">
+    <h3>REST API</h3>
+    <p class="muted">{{ _("integrate.api")|safe }}</p>
+
+    <table class="api">
+      <tr><th>{{ _("Endpoint") }}</th><th>{{ _("Purpose") }}</th></tr>
+      <tr><td><code>GET /api/v1/health</code></td><td>{{ _("Liveness, model identity, feature count") }}</td></tr>
+      <tr><td><code>POST /api/v1/scan</code></td><td>{{ _("Classify one or many URLs (up to 1000 per call)") }}</td></tr>
+      <tr><td><code>POST /api/v1/explain</code></td><td>{{ _("One URL with segments, findings and feature contributions") }}</td></tr>
+      <tr><td><code>POST /api/v1/extract</code></td><td>{{ _("Find the URLs inside a message text and classify each") }}</td></tr>
+    </table>
+
+    <h4>{{ _("Classify a batch") }}</h4>
+<pre><code>curl -s http://127.0.0.1:5000/api/v1/scan \
+  -H 'Content-Type: application/json' \
+  -d '{"urls":["https://example.com","http://paypal.com.verify-id.xyz/login"]}'</code></pre>
+
+<pre><code>{
+  "count": 2,
+  "per_url_ms": 0.42,
+  "results": [
+    {"url": "https://example.com", "probability": 0.004,
+     "verdict": "Legitimate", "risk_level": "Minimal risk", "risk_key": "minimal"},
+    {"url": "http://paypal.com.verify-id.xyz/login", "probability": 0.998,
+     "verdict": "Phishing", "risk_level": "High risk", "risk_key": "high"}
+  ]
+}</code></pre>
+    <p class="muted">{{ _("api.verdicts") }}</p>
+
+    <h4>{{ _("From Python") }}</h4>
+<pre><code>import requests
+
+r = requests.post("http://127.0.0.1:5000/api/v1/scan",
+                  json={"urls": ["http://secure-kaspi-bank.online/login"]})
+for row in r.json()["results"]:
+    print(row["verdict"], round(row["probability"], 3), row["url"])</code></pre>
+
+    <h4>{{ _("Check the body of a message") }}</h4>
+<pre><code>curl -s http://127.0.0.1:5000/api/v1/extract \
+  -H 'Content-Type: application/json' \
+  -d '{"text":"Your account is locked, confirm here: hxxp://kaspi-verify[.]top/login"}'</code></pre>
+
+    <p class="muted">{{ _("integrate.defang")|safe }}</p>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="card">
+    <h3>{{ _("Where this fits") }}</h3>
+    <p>{{ _("integrate.fits") }}</p>
+  </div>
+</section>
+{% endblock %}

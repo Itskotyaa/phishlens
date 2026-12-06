@@ -1,0 +1,201 @@
+{
+  "extName": {
+    "message": "PhishLens - локальный анализ URL"
+  },
+  "extDescription": {
+    "message": "Проверяет ссылки на странице с помощью локально запущенного детектора PhishLens. Ни один адрес не покидает ваш компьютер."
+  },
+  "popupSub": {
+    "message": "анализ структуры URL · всё остаётся на этом компьютере"
+  },
+  "checking": {
+    "message": "Проверяю локальный сервер…"
+  },
+  "save": {
+    "message": "Сохранить"
+  },
+  "scanPage": {
+    "message": "Проверить страницу"
+  },
+  "connected": {
+    "message": "Подключено · признаков: $A$ · метод $B$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "notRunning": {
+    "message": "PhishLens не запущен. Запустите app.py и снова откройте это окно."
+  },
+  "noLinks": {
+    "message": "На странице нет ссылок."
+  },
+  "unreachable": {
+    "message": "Не удалось связаться с сервером PhishLens."
+  },
+  "checked": {
+    "message": "Проверено ссылок: $A$ за $B$ мс",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "noneSuspicious": {
+    "message": "Подозрительных ссылок на странице нет."
+  },
+  "badgePhishing": {
+    "message": "Фишинг"
+  },
+  "badgeSuspicious": {
+    "message": "подозрительно"
+  },
+  "tooltip": {
+    "message": "PhishLens: $A$ - вероятность фишинга $B$%",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "riskHigh": {
+    "message": "Высокий риск"
+  },
+  "riskElevated": {
+    "message": "Повышенный риск"
+  },
+  "checkLinkTitle": {
+    "message": "Проверить ссылку"
+  },
+  "checkLinkPlaceholder": {
+    "message": "вставьте ссылку, например steamcommunity.com/..."
+  },
+  "checkLinkBtn": {
+    "message": "Проверить"
+  },
+  "scanHint": {
+    "message": "Проверяются и отмечаются только ссылки, ведущие на другие сайты."
+  },
+  "settingsTitle": {
+    "message": "Настройки"
+  },
+  "endpointLabel": {
+    "message": "Адрес сервера PhishLens"
+  },
+  "endpointHint": {
+    "message": "Это адрес PhishLens на этом компьютере, а не сайт для проверки. Обычно http://127.0.0.1:5000."
+  },
+  "endpointInvalid": {
+    "message": "Здесь допускается только http://127.0.0.1:ПОРТ или http://localhost:ПОРТ. Чтобы проверить сайт, используйте поле выше."
+  },
+  "disableSite": {
+    "message": "Не проверять $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "enableSite": {
+    "message": "Снова проверять $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "reloadToApply": {
+    "message": "Обновите страницу, чтобы применить."
+  },
+  "verdictSafe": {
+    "message": "Похоже на легитимную"
+  },
+  "probability": {
+    "message": "вероятность фишинга $A$%",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "explainMore": {
+    "message": "подробное объяснение"
+  },
+  "menuOpen": {
+    "message": "PhishLens: нажмите, чтобы выбрать действие"
+  },
+  "menuNotPhishing": {
+    "message": "Это не фишинг"
+  },
+  "menuNotPhishingHint": {
+    "message": "Ссылки на $A$ больше не будут отмечаться",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuDetails": {
+    "message": "Подробное объяснение в PhishLens"
+  },
+  "menuTrusted": {
+    "message": "$A$ добавлен в доверенные",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuCannotTrust": {
+    "message": "Этому адресу нельзя доверять целиком: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "notPhishingShort": {
+    "message": "Не фишинг"
+  },
+  "trustedTitle": {
+    "message": "Сайты, которым вы доверяете"
+  },
+  "trustedEmpty": {
+    "message": "Пока нет"
+  },
+  "remove": {
+    "message": "Убрать"
+  },
+  "trustedByYou": {
+    "message": "Доверен вами"
+  },
+  "qrScan": {
+    "message": "Проверить QR-коды на экране"
+  },
+  "qrNone": {
+    "message": "На экране не видно ни одного QR-кода."
+  },
+  "qrDanger": {
+    "message": "опасно"
+  },
+  "qrOk": {
+    "message": "угроз нет"
+  },
+  "qrNoCapture": {
+    "message": "Эту страницу нельзя сфотографировать (служебные страницы браузера и магазин защищены)."
+  },
+  "riskCaution": {
+    "message": "Осторожно: общий хостинг",
+    "description": "risk level: Средняя оценка на общем хостинге: проверьте страницу, прежде чем вводить данные"
+  }
+}

@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Batch check") }}{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h2>{{ _("Batch check") }}</h2>
+  <p>{{ _("batch.lead")|replace("{n}", max_batch|string)|safe }}</p>
+  <p class="muted">{{ _("batch.large")|replace("{n}", max_batch|string)|safe }}<br>
+    <code>python scripts/scan_file.py yourfile.txt --label phishing --csv results.csv</code></p>
+</section>
+<section class="wrap">
+  <div class="card">
+    <textarea id="text" placeholder="https://www.google.com/search?q=astana
+http://secure-kaspi-bank.online/login
+https://appleid.apple.com/account/manage
+http://verify-account.paypal.com.9fj3k2.xyz/webscr"></textarea>
+    <div class="row-actions">
+      <button id="run">{{ _("Check all") }}</button>
+      <label class="btn ghost" for="file">{{ _("Upload file…") }}</label>
+      <input type="file" id="file" accept=".txt,.csv" hidden>
+      <button class="ghost" id="sample" type="button">{{ _("Load demo list") }}</button>
+      <span id="status" class="muted small"></span>
+    </div>
+  </div>
+
+  <div id="out" hidden>
+    <div class="grid-4" style="margin-bottom:18px">
+      <div class="kpi"><b id="kTotal">0</b><span>{{ _("URLs analysed") }}</span></div>
+      <div class="kpi red"><b id="kPhish">0</b><span>{{ _("classified as phishing") }}</span></div>
+      <div class="kpi green"><b id="kLegit">0</b><span>{{ _("classified as legitimate") }}</span></div>
+      <div class="kpi"><b id="kSpeed">0</b><span>{{ _("ms per URL") }}</span></div>
+    </div>
+    <div class="card">
+      <div class="row-actions" style="margin:0 0 12px">
+        <input id="filter" type="search" placeholder="{{ _('Filter…') }}" style="padding:8px 10px;border:1px solid var(--line);border-radius:8px;min-width:240px">
+        <select id="only" style="padding:8px;border:1px solid var(--line);border-radius:8px">
+          <option value="">{{ _("All") }}</option><option value="Phishing">{{ _("Phishing only") }}</option><option value="Uncertain">{{ _("Caution only") }}</option><option value="Legitimate">{{ _("Legitimate only") }}</option>
+        </select>
+        <button class="ghost" id="csv" type="button">{{ _("Download CSV") }}</button>
+      </div>
+      <div class="table-wrap"><table id="tbl"></table></div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  let results=[], sortKey="probability", sortDir=-1;
+  const DEMO=`https://www.google.com/search?q=astana+weather
+https://github.com/login
+https://en.wikipedia.org/wiki/Phishing
+https://www.amazon.com/gp/css/order-history
+https://kaspi.kz/shop/c/smartphones/
+https://egov.kz/cms/en/services
+https://docs.python.org/3/library/urllib.parse.html
+https://www.enu.kz/en/
+http://secure-kaspi-bank.online/login
+http://paypal.com.account-verify.support-center.xyz/signin/webscr?cmd=_login
+https://microsoft-365-authentication.firebaseapp.com/login.html
+http://192.168.14.2/~admin/chase/online/logon.php
+https://appleid.apple.com-verify.session8392.info/
+https://xn--pypal-4ve.com/
+https://halyk-bonus-2026.site/claim?user=ivan%40mail.ru
+https://metamask-wallet-restore.web.app/seed
+http://dhl-parcel-redelivery.top/track/KZ839201
+https://ipfs.io/ipfs/bafybeigdyrztmhzq6y5ekkssfmzwqexamplev7kq2c/index.html`;
+  $("sample").onclick=()=>{$("text").value=DEMO};
+  $("file").onchange=()=>run(true);
+  $("run").onclick=()=>run(false);
+  async function run(useFile){
+    const fd=new FormData();
+    if(useFile&&$("file").files[0]) fd.append("file",$("file").files[0]); else fd.append("text",$("text").value);
+    $("status").innerHTML='<span class="spinner"></span> '+_("analysing…");
+    const r=await fetch("/api/batch",{method:"POST",body:fd}); const d=await r.json();
+    $("file").value="";
+    if(!r.ok){$("status").textContent=d.error;return}
+    $("status").textContent=_("done in {ms} ms",{ms:d.total_ms});
+    results=d.results; $("out").hidden=false;
+    const ph=results.filter(x=>x.risk.verdict==="Phishing").length;
+    $("kTotal").textContent=results.length; $("kPhish").textContent=ph; $("kLegit").textContent=results.length-ph;
+    $("kSpeed").textContent=d.per_url_ms; draw();
+  }
+  function draw(){
+    const f=$("filter").value.toLowerCase(), only=$("only").value;
+    const rows=results.filter(x=>(!f||x.url.toLowerCase().includes(f))&&(!only||x.risk.verdict===only))
+      .sort((a,b)=>sortDir*((a[sortKey]>b[sortKey])-(a[sortKey]<b[sortKey])));
+    const t=$("tbl"); t.innerHTML="";
+    const hr=document.createElement("tr");
+    [["#",""],[_("URL"),"url"],[_("Verdict"),""],[_("Phishing prob."),"probability"],[_("Structural"),"struct"],[_("Lexical"),"ngram"],["",""]].forEach(([h,k])=>{
+      const th=document.createElement("th"); th.textContent=h+(k&&k===sortKey?(sortDir<0?" ↓":" ↑"):"");
+      if(["probability","struct","ngram"].includes(k)) th.className="num";
+      if(k){th.style.cursor="pointer";th.onclick=()=>{sortDir=(sortKey===k)?-sortDir:-1;sortKey=k;draw()}}
+      hr.append(th)}); t.append(hr);
+    rows.forEach((x,i)=>{
+      const tr=document.createElement("tr");
+      const c=(txt,cls)=>{const td=document.createElement("td");td.textContent=txt;if(cls)td.className=cls;tr.append(td);return td};
+      c(i+1,"muted"); c(x.url,"url-cell");
+      const v=c(""); const p=document.createElement("span"); p.className="pill "+x.risk.key; p.textContent=x.risk.verdict_t||x.risk.verdict; v.append(p);
+      c((x.probability*100).toFixed(1)+"%","num"); c((x.struct*100).toFixed(1)+"%","num muted"); c((x.ngram*100).toFixed(1)+"%","num muted");
+      const td=document.createElement("td"); const a=document.createElement("a"); a.href="/?u="+encodeURIComponent(x.url); a.textContent=_("explain →"); a.target="_blank"; td.append(a); tr.append(td);
+      t.append(tr)});
+  }
+  $("filter").oninput=draw; $("only").onchange=draw;
+  $("csv").onclick=async()=>{
+    const r=await fetch("/api/batch.csv",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({results})});
+    const b=await r.blob(); const a=document.createElement("a"); a.href=URL.createObjectURL(b); a.download="phishlens_results.csv"; a.click();
+  };
+})();
+</script>
+{% endblock %}

@@ -1,0 +1,14 @@
+subset,n,P FPR %,R FPR %,B4 FPR %,B4 (PhiUSIIL) FPR %,D1 FPR %,D2 FPR %
+all (as the extension checks them),12613,25.74,20.9,45.84,85.67,46.32,27.55
+sites: Kazakhstan list,550,8.18,7.27,28.55,80.18,26.36,9.27
+sites: Russia list,893,11.42,9.52,23.4,76.6,19.6,12.77
+sites: global list,1703,13.74,8.69,30.06,64.18,29.83,14.45
+links on pages (external),9467,30.27,24.96,51.8,90.72,52.96,32.37
+home pages (bare host),6782,16.96,15.45,27.91,73.4,24.18,16.74
+deep links (path or query),5831,35.96,27.23,66.7,99.95,72.06,40.13
+domain seen in training,4760,15.95,6.11,41.95,80.21,43.68,21.43
+domain unseen in training,7853,31.68,29.86,48.2,88.99,47.92,31.26
+user-content / project hosting,478,98.33,98.33,98.54,100.0,98.33,97.91
+all except user-content / project hosting,12135,22.88,17.85,43.77,85.11,44.27,24.78
+same-site links (not checked by the extension),6242,86.65,0.0,50.5,100.0,95.13,80.45
+"red label of the extension (R, p >= 0.85), all links",12613,,12.31,,,,

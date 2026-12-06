@@ -1,0 +1,25 @@
+evaluation,unified corpus,enriched corpus
+E3 accuracy,94.88,94.71
+E3 precision,97.29,98.05
+E3 recall,92.84,91.76
+E3 f1,95.01,94.8
+E3 fpr,2.86,2.02
+E3 roc_auc,98.4,98.33
+CFR all,7.01,6.32
+CFR scheme,0.07,0.06
+CFR www,0.8,0.74
+CFR path,11.47,10.16
+"FPR on added material (awesome_links, n=6544)",31.2,13.33
+"FPR on added material (tranco_home, n=12034)",17.5,7.55
+E13 recall,95.02,95.02
+"E14 false alarms, model",25.73,12.26
+"E14 false alarms, with reputation",20.84,9.94
+E14 sites_kz (n=550),8.0,5.09
+E14 sites_ru (n=893),11.42,6.38
+E14 sites_global (n=1703),13.86,9.51
+E14 links (n=9467),30.24,13.72
+E14 hosting (n=478),98.33,58.37
+E14 not_hosting (n=12135),22.87,10.44
+E14 seen_domain (n=4760),16.24,7.58
+E14 unseen_domain (n=7853),31.48,15.09
+"phishing on project hosting, E3 recall",99.72,99.61

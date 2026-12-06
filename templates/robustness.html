@@ -1,0 +1,66 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Robustness lab") }}{% endblock %}
+{% block content %}
+<section class="wrap page-head">
+  <h2>{{ _("Robustness lab — does the model rely on shortcuts?") }}</h2>
+  <p>{{ _("robust.lead")|safe }}
+    {% if has_baseline %}{{ _("robust.baseline")|safe }}{% endif %}</p>
+</section>
+<section class="wrap">
+  <div class="card">
+    <form id="rf" class="row-actions" style="margin:0" autocomplete="off">
+      <input id="ru" type="text" spellcheck="false" style="flex:1;min-width:280px;font:15px var(--mono);padding:12px 14px;border:1px solid var(--line);border-radius:10px" placeholder="https://en.wikipedia.org/wiki/Astana">
+      <button>{{ _("Test variants") }}</button>
+    </form>
+    <div class="examples" style="margin-top:12px">
+      <span class="muted small">{{ _("Examples:") }}</span>
+      <button class="chip light" data-u="https://en.wikipedia.org/wiki/Astana">{{ _("wikipedia article") }}</button>
+      <button class="chip light" data-u="https://github.com/login">github login</button>
+      <button class="chip light" data-u="https://www.enu.kz">enu.kz</button>
+      <button class="chip light" data-u="https://kaspi.kz/shop/c/smartphones/">{{ _("kaspi shop") }}</button>
+      <button class="chip light" data-u="http://paypal-account-verify.com">{{ _("paypal combosquat") }}</button>
+      <button class="chip light" data-u="https://secure-login-halyk.online/auth">{{ _("halyk look-alike") }}</button>
+    </div>
+  </div>
+  <div id="rout" hidden>
+    <div class="grid-2">
+      <div class="kpi" id="kP"><b>—</b><span>{{ _("SSA-CSA (proposed): verdict changes across variants?") }}</span></div>
+      {% if has_baseline %}<div class="kpi" id="kB"><b>—</b><span>{{ _("Baseline without CSA: verdict changes across variants?") }}</span></div>{% endif %}
+    </div>
+    <div class="card">
+      <div class="table-wrap"><table id="rt"></table></div>
+      <p class="muted small" style="margin-top:10px">{{ _("robust.note")|replace("{t}", threshold|string)|safe }}</p>
+    </div>
+  </div>
+</section>
+<style>.chip.light{background:#eef2ff;color:#3730a3;border-color:#c7d2fe}.chip.light:hover{background:#e0e7ff;color:#312e81}</style>
+{% endblock %}
+{% block scripts %}
+<script>
+(function(){
+  const $=id=>document.getElementById(id);
+  const HB={{ 'true' if has_baseline else 'false' }};
+  const variantName=v=>v.replace("no www",_("no www")).replace("generic path added",_("generic path added")).replace("login path added",_("login path added"));
+  async function go(u){
+    const r=await fetch("/api/robustness",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({url:u})});
+    const d=await r.json(); if(!r.ok){$("rout").hidden=true;return}
+    $("rout").hidden=false;
+    const setK=(id,fl)=>{const k=$(id); if(!k)return; k.className="kpi "+(fl?"red":"green"); k.querySelector("b").textContent=fl?_("Yes — unstable"):_("No — stable");};
+    setK("kP",d.proposed_flips); if(HB) setK("kB",d.baseline_flips);
+    const t=$("rt"); t.innerHTML="";
+    const h=document.createElement("tr");
+    [_("Variant"),_("URL"),_("SSA-CSA (proposed)")].concat(HB?[_("Baseline (no CSA)")]:[]).forEach((x,i)=>{const th=document.createElement("th");th.textContent=x;if(i>1)th.className="num";h.append(th)});
+    t.append(h);
+    const cell=(p)=>{const td=document.createElement("td");td.className="num";const s=document.createElement("span");
+      s.className="pill "+(p>=.85?"high":p>=.5?"elevated":p>=.2?"low":"minimal");s.textContent=(p*100).toFixed(1)+"% "+(p>=.5?_("phishing"):_("legit"));td.append(s);return td};
+    d.rows.forEach(x=>{const tr=document.createElement("tr");
+      const a=document.createElement("td");a.textContent=variantName(x.variant);a.className="small";
+      const b=document.createElement("td");b.textContent=x.url;b.className="url-cell";
+      tr.append(a,b,cell(x.proposed)); if(HB) tr.append(cell(x.baseline)); t.append(tr)});
+  }
+  $("rf").onsubmit=e=>{e.preventDefault();const u=$("ru").value.trim();if(u)go(u)};
+  const q=new URLSearchParams(location.search).get("u"); if(q){$("ru").value=q;go(q)}
+  document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{$("ru").value=c.dataset.u;go(c.dataset.u)});
+})();
+</script>
+{% endblock %}

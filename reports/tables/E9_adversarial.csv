@@ -1,0 +1,9 @@
+transformation,share_changed,recall_SSA_CSA,recall_B4
+(no attack),,0.9266,0.9365
+A1 add www,0.6439,0.92448,0.9557
+A2 switch to HTTPS,0.3529,0.9265,0.8888
+A3 append benign path,1.0,0.93217,0.98493
+A4 move to .com,0.7189,0.84903,0.7676
+A5 remove lure words,0.1203,0.92248,0.9357
+A6 neutral domain label,0.9929,0.865,0.88118
+A7 all combined,1.0,0.5838,0.9812

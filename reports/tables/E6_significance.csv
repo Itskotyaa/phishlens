@@ -1,0 +1,14 @@
+model,metric,mean,ci_low,ci_high
+P SSA-CSA (proposed),accuracy,0.9487,0.94784,0.94957
+P SSA-CSA (proposed),f1,0.95006,0.9492,0.95093
+P SSA-CSA (proposed),roc_auc,0.98387,0.98347,0.98428
+B4 LightGBM-G1G2,accuracy,0.9467,0.94584,0.94758
+B4 LightGBM-G1G2,f1,0.94861,0.94773,0.94948
+B4 LightGBM-G1G2,roc_auc,0.98631,0.98596,0.9867
+A1 w/o CSA,accuracy,0.97211,0.97146,0.97281
+A1 w/o CSA,f1,0.9732,0.97255,0.97389
+A1 w/o CSA,roc_auc,0.99478,0.99458,0.995
+
+comparison,b,c,chi2,p_value
+P vs B4,7970,7496,14.466,0.0001427
+P vs A1,1030,6517,3987.836,0.0

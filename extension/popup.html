@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PhishLens</title>
+<style>
+  :root { color-scheme: light dark; --bg:#fbfbf8; --ink:#14213d; --muted:#6b7488; --line:#cbd3e1;
+          --accent:#4f46e5; --soft:#eef0fe; --bad:#dc2626; --warn:#b45309; --ok:#15803d; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#131722; --ink:#e9edf5; --muted:#98a2b8; --line:#2c3650; --accent:#a5b4fc; --soft:#1e2748;
+            --bad:#f87171; --warn:#f5b25b; --ok:#4ade80; }
+  }
+  body { width: 340px; margin: 0; padding: 14px 16px 16px; background: var(--bg); color: var(--ink);
+         font: 13px/1.45 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  h1 { margin: 0 0 2px; font-size: 15px; letter-spacing: .2px; } h1 b { color: var(--accent); }
+  .sub { margin: 0 0 10px; font-size: 11.5px; color: var(--muted); }
+  .status { display: flex; gap: 8px; align-items: flex-start; font-size: 12px; margin-bottom: 12px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: #94a3b8; flex: none; margin-top: 4px; }
+  .dot.up { background: var(--ok); } .dot.down { background: var(--bad); }
+  section { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px; }
+  label.h { display: block; font-weight: 600; font-size: 12px; margin-bottom: 6px; }
+  .row { display: flex; gap: 6px; }
+  input { flex: 1; min-width: 0; padding: 7px 8px; border: 1px solid var(--line); border-radius: 6px;
+          font: inherit; background: transparent; color: inherit; }
+  button { padding: 7px 11px; border: 0; border-radius: 6px; background: var(--accent); color: #fff;
+           font-family: inherit; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  @media (prefers-color-scheme: dark) { button { color: #131722; } }
+  button.ghost { background: transparent; color: var(--accent); border: 1px solid var(--line); }
+  button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .verdict { margin-top: 8px; font-size: 12px; }
+  .verdict b.high { color: var(--bad); } .verdict b.elevated { color: var(--warn); } .verdict b.safe { color: var(--ok); } .verdict b.caution { color: #475569; }
+  .err { color: var(--bad); font-size: 12px; margin-top: 6px; }
+  .hint { color: var(--muted); font-size: 11.5px; margin-top: 6px; }
+  ul { list-style: none; margin: 8px 0 0; padding: 0; max-height: 190px; overflow: auto; }
+  li { padding: 6px 0; border-top: 1px solid var(--line); font-size: 12px; }
+  li .u { display: block; word-break: break-all; opacity: .85; }
+  .tag { display: inline-block; padding: 0 5px; border-radius: 3px; color: #fff; font-size: 10px; font-weight: 700;
+         line-height: 1.7; text-transform: uppercase; letter-spacing: .3px; }
+  .tag.high { background: #dc2626; } .tag.elevated { background: #b45309; } .tag.ok { background: #15803d; } .tag.caution { background: #64748b; }
+  .none { color: var(--muted); }
+  details summary { cursor: pointer; font-size: 12px; color: var(--muted); }
+  details[open] summary { margin-bottom: 8px; }
+  a { color: var(--accent); }
+  button.mini { padding: 2px 8px; font-size: 11px; font-weight: 600; border-radius: 5px; background: transparent;
+                color: var(--ink); border: 1px solid var(--line); margin-left: 4px; }
+  button.mini.ok { color: var(--ok); border-color: var(--ok); }
+  .verdict button.mini { margin: 6px 0 0; }
+  #trusted { max-height: 130px; }
+  #trusted li { display: flex; justify-content: space-between; align-items: center; }
+</style>
+</head>
+<body>
+<h1>Phish<b>Lens</b></h1>
+<p class="sub" data-i18n="popupSub"></p>
+<div class="status"><span class="dot" id="dot"></span><span id="status" data-i18n="checking"></span></div>
+
+<section>
+  <label class="h" for="checkUrl" data-i18n="checkLinkTitle"></label>
+  <div class="row">
+    <input id="checkUrl" spellcheck="false" data-i18n-ph="checkLinkPlaceholder">
+    <button id="checkBtn" data-i18n="checkLinkBtn"></button>
+  </div>
+  <div class="verdict" id="checkOut"></div>
+</section>
+
+<section>
+  <div class="row" style="align-items:center;justify-content:space-between">
+    <button id="rescan" data-i18n="scanPage"></button>
+    <button id="toggleSite" class="ghost"></button>
+  </div>
+  <div class="row" style="margin-top:8px"><button id="qrScan" class="ghost" data-i18n="qrScan"></button></div>
+  <div class="hint" data-i18n="scanHint"></div>
+  <ul id="list"></ul>
+</section>
+
+<section>
+  <details id="settings">
+    <summary data-i18n="settingsTitle"></summary>
+    <label class="h" for="endpoint" data-i18n="endpointLabel"></label>
+    <div class="row">
+      <input id="endpoint" spellcheck="false" placeholder="http://127.0.0.1:5000">
+      <button id="save" class="ghost" data-i18n="save"></button>
+    </div>
+    <div class="err" id="endpointErr" hidden></div>
+    <div class="hint" data-i18n="endpointHint"></div>
+    <label class="h" style="margin-top:12px" data-i18n="trustedTitle"></label>
+    <ul id="trusted"></ul>
+  </details>
+</section>
+<script src="site.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

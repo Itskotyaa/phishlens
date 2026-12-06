@@ -1,0 +1,233 @@
+{% extends "base.html" %}
+{% block title %}{{ _("Experiments") }}{% endblock %}
+{% macro pct(v) %}{{ '%.2f'|format(v*100) }}{% endmacro %}
+{% macro model_table(block, key) %}
+  {% set T = R[block]['tests'][key] %}
+  <div class="table-wrap"><table>
+    <tr><th>{{ _("Model") }}</th><th class="num">{{ _("Accuracy") }}</th><th class="num">{{ _("Precision") }}</th><th class="num">{{ _("Recall") }}</th>
+      <th class="num">F1</th><th class="num">ROC-AUC</th><th class="num">FPR</th><th class="num" title="{{ _('Counterfactual Flip Rate, all interventions') }}">CFR ↓</th>
+      <th class="num">CFR<sub>scheme</sub></th><th class="num">CFR<sub>www</sub></th><th class="num">CFR<sub>path</sub></th></tr>
+    {% for m, v in T['models'].items() %}
+    <tr class="{{ 'best' if m.startswith('P ') }}">
+      <td>{{ m }}</td><td class="num">{{ pct(v.accuracy) }}</td><td class="num">{{ pct(v.precision) }}</td>
+      <td class="num">{{ pct(v.recall) }}</td><td class="num">{{ pct(v.f1) }}</td>
+      <td class="num">{{ '%.4f'|format(v.roc_auc) }}</td><td class="num">{{ pct(v.fpr) }}</td>
+      <td class="num">{{ pct(v.cfr) }}</td><td class="num">{{ pct(v.cfr_scheme) if v.cfr_scheme is not none else '—' }}</td>
+      <td class="num">{{ pct(v.cfr_www) if v.cfr_www is not none else '—' }}</td>
+      <td class="num">{{ pct(v.cfr_path) if v.cfr_path is not none else '—' }}</td>
+    </tr>
+    {% endfor %}
+  </table></div>
+  <p class="muted small" style="margin:8px 0 0">{{ _("research.table_note")|replace("{n}", '{:,}'.format(T['n']))|replace("{p}", '%.1f'|format(T['phishing_share']*100)) }}</p>
+{% endmacro %}
+
+{% block content %}
+<section class="wrap page-head">
+  <h2>{{ _("Experimental evaluation") }}</h2>
+  <p>{{ _("research.lead")|safe }}</p>
+  <nav class="toc small">
+    <a href="#e1">E1</a> · <a href="#e2">E2</a> · <a href="#e3">E3</a> · <a href="#e4">E4</a>
+    {% if E %} · <a href="#e5">E5</a> · <a href="#e6">E6</a> · <a href="#e7">E7</a> · <a href="#e8">E8</a> · <a href="#e9">E9</a> · <a href="#e10">E10</a>{% endif %}
+    {% if DL %} · <a href="#e11">E11</a>{% endif %}{% if H %} · <a href="#e12">E12</a>{% endif %}{% if F %} · <a href="#e13">E13</a>{% endif %}
+  </nav>
+</section>
+{% if not R %}
+<section class="wrap"><div class="card">{{ _("No results yet — run") }} <code>python scripts/run_experiments.py</code>.</div></section>
+{% else %}
+{% set D = R['B_composite']['tests']['E3_composite']['models']['P SSA-CSA (proposed)'] %}
+<section class="wrap">
+  <div class="grid-4" style="grid-template-columns:repeat(5,1fr);margin-bottom:18px">
+    <div class="kpi"><b>{{ pct(D.accuracy) }}%</b><span>{{ _("accuracy (E3, deployed model)") }}</span></div>
+    <div class="kpi"><b>{{ pct(D.f1) }}%</b><span>F1-score</span></div>
+    <div class="kpi"><b>{{ '%.4f'|format(D.roc_auc) }}</b><span>ROC-AUC</span></div>
+    <div class="kpi"><b>{{ pct(D.fpr) }}%</b><span>{{ _("false-positive rate") }}</span></div>
+    <div class="kpi green"><b>{{ pct(D.cfr) }}%</b><span>{{ _("counterfactual flip rate") }}</span></div>
+  </div>
+
+  <div class="card">
+    <h3>{{ _("Data") }}</h3>
+    <div class="grid-2" style="margin:0">
+      <div class="table-wrap"><table>
+        <tr><th>{{ _("Source") }}</th><th>{{ _("Class") }}</th><th class="num">{{ _("Train") }}</th><th class="num">{{ _("Test") }}</th></tr>
+        {% set srcinfo = {'phiusiil':'PhiUSIIL (UCI, 2024)','dmoz_good':_('Legitimate deep links (DMOZ-based corpus)'),'iscx_benign':'ISCX-URL-2016 benign','phishtank2020':'PhishTank verified (2020)','phishdb2026':'Phishing.Database active (2026)','top_domains':_('Top-200k domains and regional zones, home pages')} %}
+        {% set rows = {} %}
+        {% for c in R['corpus']['by_source'] %}{% set _x = rows.update({(c.source, c.label, c.split): c.n}) %}{% endfor %}
+        {% for s in ['phiusiil','dmoz_good','iscx_benign','top_domains','phishtank2020','phishdb2026'] %}
+          {% for lab in [0,1] %}{% if rows.get((s,lab,'train')) %}
+          <tr><td>{{ srcinfo[s] }}</td><td>{{ _('phishing') if lab==1 else _('legitimate') }}</td>
+            <td class="num">{{ '{:,}'.format(rows.get((s,lab,'train'),0)) }}</td><td class="num">{{ '{:,}'.format(rows.get((s,lab,'test'),0)) }}</td></tr>
+          {% endif %}{% endfor %}
+        {% endfor %}
+        <tr><td><b>{{ _("Total") }}</b></td><td></td><td class="num" colspan="2"><b>{{ '{:,}'.format(R['corpus']['n']) }}</b></td></tr>
+      </table></div>
+      <figure><img src="/figures/dataset.png" alt="dataset"><figcaption>{{ _("Corpus composition after de-duplication and per-domain caps.") }}</figcaption></figure>
+    </div>
+  </div>
+
+  <div class="card" id="e1">
+    <h3>{{ _("E1 · In-distribution test on PhiUSIIL") }}</h3>
+    <p class="small">{{ _("research.e1")|safe }}</p>
+    {{ model_table('A_phiusiil_train', 'E1_in_distribution') }}
+  </div>
+
+  <div class="grid-2">
+    <figure class="card"><img src="/figures/counterfactual_accuracy.png" alt=""><figcaption>{{ _("E1: accuracy on original URLs vs. on their counterfactual twins.") }}</figcaption></figure>
+    <figure class="card"><img src="/figures/accuracy_vs_cfr.png" alt=""><figcaption>{{ _("Accuracy against Counterfactual Flip Rate (E1 and E3). Ideal = top-left.") }}</figcaption></figure>
+  </div>
+  <figure class="card"><img src="/figures/feature_importance_csa.png" alt=""><figcaption>{{ _("research.importance")|safe }}</figcaption></figure>
+
+  <div class="card" id="e2">
+    <h3>{{ _("E2 · Cross-dataset generalisation (train PhiUSIIL → test four other sources)") }}</h3>
+    <p class="small">{{ _("research.e2")|safe }}</p>
+    {{ model_table('A_phiusiil_train', 'E2_cross_dataset') }}
+  </div>
+
+  <div class="card" id="e3">
+    <h3>{{ _("E3 · Unified corpus (deployed model)") }}</h3>
+    <p class="small">{{ _("research.e3")|safe }}</p>
+    {{ model_table('B_composite', 'E3_composite') }}
+  </div>
+
+  <div class="card" id="e4">
+    <h3>{{ _("E4 · Generalisation to unseen sources") }}</h3>
+    <p class="small">{{ _("research.e4")|safe }}</p>
+    {{ model_table('C_unseen_sources', 'E4_unseen_sources') }}
+  </div>
+
+  {% set BS = R['B_composite']['tests']['E3_composite'].get('brand_subset') %}
+  {% if BS %}
+  <div class="card">
+    <h3>{{ _("Brand-impersonation subset (E3)") }}</h3>
+    <p class="small">{{ _("research.brand")|replace("{n}", '{:,}'.format(BS['n']))|replace("{p}", '%.1f'|format(BS['phishing_share']*100)) }}</p>
+    <div class="table-wrap"><table>
+      <tr><th>{{ _("Model") }}</th><th class="num">{{ _("Accuracy") }}</th><th class="num">F1</th><th class="num">ROC-AUC</th><th class="num">FPR</th><th class="num">FNR</th></tr>
+      {% for m, v in BS['models'].items() %}
+      <tr class="{{ 'best' if m.startswith('P ') }}"><td>{{ m }}</td><td class="num">{{ pct(v.accuracy) }}</td><td class="num">{{ pct(v.f1) }}</td>
+        <td class="num">{{ '%.4f'|format(v.roc_auc) if v.roc_auc is defined else '—' }}</td><td class="num">{{ pct(v.fpr) }}</td><td class="num">{{ pct(v.fnr) }}</td></tr>
+      {% endfor %}
+    </table></div>
+  </div>
+  {% endif %}
+
+  <figure class="card"><img src="/figures/roc_curves.png" alt=""><figcaption>{{ _("ROC curves of baselines and the proposed model in all four experiments.") }}</figcaption></figure>
+  <div class="grid-2">
+    <figure class="card"><img src="/figures/ablation.png" alt=""><figcaption>{{ _("Ablation study: removing any component lowers F1 or raises CFR.") }}</figcaption></figure>
+    <figure class="card"><img src="/figures/per_source.png" alt=""><figcaption>{{ _("E3 accuracy per data source.") }}</figcaption></figure>
+  </div>
+
+  {% if E %}
+  <div class="card" id="e5">
+    <h3>{{ _("E5 · Temporal validation") }}</h3>
+    <p class="small">{{ _("research.e5")|safe }}</p>
+    <div class="grid-2" style="margin:0">
+      <div class="table-wrap"><table>
+        <tr><th>{{ _("Model") }}</th><th class="num">{{ _("Accuracy") }}</th><th class="num">{{ _("Recall") }}</th><th class="num">F1</th><th class="num">FPR</th></tr>
+        {% for name, key in [(_("B4 baseline, past data only"), 'baseline_B4'), (_("SSA-CSA, past data only"), 'proposed'), (_("SSA-CSA, current data seen"), 'E3_model_same_test')] %}
+        {% set v = E['E5_temporal'][key] %}
+        <tr class="{{ 'best' if key == 'proposed' }}"><td>{{ name }}</td><td class="num">{{ pct(v.accuracy) }}</td><td class="num">{{ pct(v.recall) }}</td><td class="num">{{ pct(v.f1) }}</td><td class="num">{{ pct(v.fpr) }}</td></tr>
+        {% endfor %}
+      </table></div>
+      <figure><img src="/figures/temporal.png" alt=""></figure>
+    </div>
+  </div>
+
+  <div class="card" id="e6">
+    <h3>{{ _("E6 · Statistical significance") }}</h3>
+    <p class="small">{{ _("research.e6")|safe }}</p>
+    <div class="table-wrap"><table>
+      <tr><th>{{ _("Model") }}</th><th class="num">{{ _("Accuracy") }}</th><th class="num">{{ _("95 % interval") }}</th><th class="num">F1</th><th class="num">{{ _("95 % interval") }}</th></tr>
+      {% for m, v in E['E6_significance']['ci'].items() %}
+      <tr class="{{ 'best' if m.startswith('P ') }}"><td>{{ m }}</td><td class="num">{{ pct(v.accuracy[0]) }}</td><td class="num muted">{{ pct(v.accuracy[1]) }}–{{ pct(v.accuracy[2]) }}</td>
+        <td class="num">{{ pct(v.f1[0]) }}</td><td class="num muted">{{ pct(v.f1[1]) }}–{{ pct(v.f1[2]) }}</td></tr>
+      {% endfor %}
+    </table></div>
+    <div class="table-wrap" style="margin-top:12px"><table>
+      <tr><th>{{ _("McNemar test") }}</th><th class="num">χ²</th><th class="num">p</th></tr>
+      {% for m, v in E['E6_significance']['mcnemar'].items() %}
+      <tr><td>{{ m }}</td><td class="num">{{ '%.2f'|format(v.chi2) }}</td><td class="num">{{ '%.1e'|format(v.p_value) if v.p_value > 0 else '< 1e-15' }}</td></tr>
+      {% endfor %}
+    </table></div>
+  </div>
+
+  <div class="card" id="e7">
+    <h3>{{ _("E7 · Calibration and operating points") }}</h3>
+    {% set C = E['E7_calibration'] %}
+    <p class="small">{{ _("research.e7")|replace("{b}", '%.4f'|format(C.brier))|replace("{e}", '%.4f'|format(C.ece))|safe }}</p>
+    <div class="grid-2" style="margin:0">
+      <div class="table-wrap"><table>
+        <tr><th>{{ _("Threshold") }}</th><th class="num">{{ _("Recall") }}</th><th class="num">{{ _("Precision") }}</th><th class="num">FPR</th></tr>
+        {% for k in ['threshold_default', 'threshold_fpr1', 'threshold_fpr05'] %}{% set v = C[k] %}
+        <tr><td>{{ '%.3f'|format(v.threshold) }}</td><td class="num">{{ pct(v.recall) }}</td><td class="num">{{ pct(v.precision) }}</td><td class="num">{{ pct(v.fpr) }}</td></tr>
+        {% endfor %}
+      </table></div>
+      <figure><img src="/figures/calibration.png" alt=""></figure>
+    </div>
+  </div>
+
+  <div class="card" id="e8">
+    <h3>{{ _("E8 · Number of counterfactual draws") }}</h3>
+    <p class="small">{{ _("research.e8")|safe }}</p>
+    <figure style="max-width:720px"><img src="/figures/csa_copies.png" alt=""></figure>
+  </div>
+
+  <div class="card" id="e9">
+    <h3>{{ _("E9 · Robustness to evasion") }}</h3>
+    <p class="small">{{ _("research.e9")|safe }}</p>
+    <figure><img src="/figures/adversarial.png" alt=""></figure>
+  </div>
+
+  <div class="card" id="e10">
+    <h3>{{ _("E10 · Error analysis") }}</h3>
+    <p class="small">{{ _("research.e10")|safe }}</p>
+    <figure><img src="/figures/error_buckets.png" alt=""></figure>
+  </div>
+  {% endif %}
+
+  {% if DL %}
+  <div class="card" id="e11">
+    <h3>{{ _("E11 · Deep-learning baseline") }}</h3>
+    <p class="small">{{ _("research.e11")|safe }}</p>
+    <div class="table-wrap"><table>
+      <tr><th>{{ _("Model") }}</th><th class="num">{{ _("Accuracy") }}</th><th class="num">F1</th><th class="num">ROC-AUC</th><th class="num">FPR</th><th class="num">CFR ↓</th><th class="num">CFR<sub>scheme</sub></th></tr>
+      {% set C3 = R['B_composite']['tests']['E3_composite']['models'] %}
+      {% for name, v in [('B4 LightGBM-G1G2', C3['B4 LightGBM-G1G2']), ('D1 char-CNN', DL['D1']), ('D2 char-CNN + CSA', DL.get('D2')), ('P SSA-CSA (proposed)', C3['P SSA-CSA (proposed)'])] %}{% if v %}
+      <tr class="{{ 'best' if name.startswith('P ') }}"><td>{{ name }}</td><td class="num">{{ pct(v.accuracy) }}</td><td class="num">{{ pct(v.f1) }}</td><td class="num">{{ '%.4f'|format(v.roc_auc) }}</td>
+        <td class="num">{{ pct(v.fpr) }}</td><td class="num">{{ pct(v.cfr) }}</td><td class="num">{{ pct(v.cfr_scheme) }}</td></tr>
+      {% endif %}{% endfor %}
+    </table></div>
+    <figure style="margin-top:12px"><img src="/figures/deep_baseline.png" alt=""></figure>
+  </div>
+  {% endif %}
+
+  {% if H %}
+  <div class="card" id="e12">
+    <h3>{{ _("E12 · Hybrid with the augmented network") }}</h3>
+    <p class="small">{{ _("research.e12")|replace("{a}", '{:,}'.format(H.n_fit))|replace("{b}", '{:,}'.format(H.n_eval))|safe }}</p>
+    <div class="table-wrap"><table>
+      <tr><th>{{ _("Model") }}</th><th class="num">{{ _("Accuracy") }}</th><th class="num">F1</th><th class="num">ROC-AUC</th><th class="num">FPR</th><th class="num">CFR ↓</th><th class="num">CFR<sub>scheme</sub></th><th class="num">CFR<sub>path</sub></th></tr>
+      {% for m, v in H.models.items() %}
+      <tr class="{{ 'best' if m.startswith('P ') }}"><td>{{ m }}</td><td class="num">{{ pct(v.accuracy) }}</td><td class="num">{{ pct(v.f1) }}</td><td class="num">{{ '%.4f'|format(v.roc_auc) }}</td>
+        <td class="num">{{ pct(v.fpr) }}</td><td class="num">{{ pct(v.cfr) }}</td><td class="num">{{ pct(v.cfr_scheme) }}</td><td class="num">{{ pct(v.cfr_path) }}</td></tr>
+      {% endfor %}
+    </table></div>
+  </div>
+  {% endif %}
+
+  {% if F %}
+  <div class="card" id="e13">
+    <h3>{{ _("E13 · External validation on a fresh feed") }}</h3>
+    <p class="small">{{ _("research.e13")|replace("{src}", F.source)|replace("{date}", F.date)|replace("{u}", F.n_unique|string)|replace("{n}", F.n_evaluated|string)|replace("{seen}", F.n_domain_seen_in_training|string)|safe }}</p>
+    <div class="table-wrap"><table>
+      <tr><th>{{ _("Model") }}</th><th class="num">{{ _("Detected") }}</th><th class="num">{{ _("Recall") }}</th><th class="num">{{ _("95 % interval") }}</th></tr>
+      {% for m, v in F.models.items() %}
+      <tr class="{{ 'best' if m.startswith('P ') }}"><td>{{ m }}</td><td class="num">{{ v.detected }} / {{ F.n_evaluated }}</td><td class="num">{{ pct(v.recall) }}</td>
+        <td class="num muted">{{ pct(v.ci95[0]) }}–{{ pct(v.ci95[1]) }}</td></tr>
+      {% endfor %}
+    </table></div>
+  </div>
+  {% endif %}
+
+  <p class="muted small">{{ _("Results generated") }} {{ R['created'] }} · <code>scripts/run_experiments.py</code>, <code>run_extra_experiments.py</code>, <code>run_charcnn.py</code>, <code>run_hybrid.py</code>, <code>run_fresh.py</code>.</p>
+</section>
+{% endif %}
+{% endblock %}

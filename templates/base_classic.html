@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}PhishLens{% endblock %} · {{ _("URL Structure Phishing Detector") }}</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='14' cy='14' r='9' fill='none' stroke='%234f46e5' stroke-width='3.5'/%3E%3Cpath d='M21 21l7 7' stroke='%234f46e5' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+    window.T = {{ js_i18n|tojson }};
+    window._ = function (key, vars) {
+      var s = (window.T && window.T[key]) || key;
+      if (vars) Object.keys(vars).forEach(function (k) { s = s.split("{" + k + "}").join(vars[k]); });
+      return s;
+    };
+  </script>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="/">
+      <svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><circle cx="14" cy="14" r="9" fill="none" stroke="currentColor" stroke-width="3.2"/><path d="M21 21l7 7" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"/><path d="M9.5 14h9M14 9.5v9" stroke="currentColor" stroke-width="2" opacity=".55"/></svg>
+      <span>Phish<b>Lens</b></span>
+    </a>
+    <nav>
+      <a href="/" class="{{ 'on' if page=='analyze' }}">{{ _("Analyzer") }}</a>
+      <a href="/message" class="{{ 'on' if page=='message' }}">{{ _("Message check") }}</a>
+      <a href="/qr" class="{{ 'on' if page=='qr' }}">{{ _("QR code") }}</a>
+      <a href="/batch" class="{{ 'on' if page=='batch' }}">{{ _("Batch") }}</a>
+      <a href="/robustness" class="{{ 'on' if page=='robustness' }}">{{ _("Robustness lab") }}</a>
+      <a href="/method" class="{{ 'on' if page=='method' }}">{{ _("Method") }}</a>
+      <a href="/research" class="{{ 'on' if page=='research' }}">{{ _("Experiments") }}</a>
+      <a href="/integrate" class="{{ 'on' if page=='integrate' }}">{{ _("Integration") }}</a>
+      <a href="/history" class="{{ 'on' if page=='history' }}">{{ _("History") }}</a>
+      <a href="/model" class="{{ 'on' if page=='model' }}">{{ _("Model") }}</a>
+      <a href="/demo" class="{{ 'on' if page=='demo' }}">{{ _("Demo") }}</a>
+    </nav>
+    <div class="lang" role="group" aria-label="{{ _('Interface language') }}">
+      {% for code, name in langs.items() %}
+      <a href="/lang/{{ code }}" class="{{ 'on' if code == lang }}" title="{{ name }}" lang="{{ code }}">{{ {'en':'EN','ru':'RU','kk':'ҚАЗ'}[code] }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</header>
+<main>
+{% block content %}{% endblock %}
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <span>{{ _("footer.project") }}</span>
+    <span class="muted">{{ _("Runs fully offline · no URL is opened or sent anywhere") }}</span>
+  </div>
+</footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,201 @@
+{
+  "extName": {
+    "message": "PhishLens - local URL analysis"
+  },
+  "extDescription": {
+    "message": "Checks the links on a page against a locally running PhishLens detector. No URL ever leaves your computer."
+  },
+  "popupSub": {
+    "message": "URL structure analysis · everything stays on this computer"
+  },
+  "checking": {
+    "message": "Checking the local server…"
+  },
+  "save": {
+    "message": "Save"
+  },
+  "scanPage": {
+    "message": "Scan this page"
+  },
+  "connected": {
+    "message": "Connected · $A$ features · method $B$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "notRunning": {
+    "message": "PhishLens is not running. Start app.py, then reopen this popup."
+  },
+  "noLinks": {
+    "message": "No links on this page."
+  },
+  "unreachable": {
+    "message": "Could not reach the PhishLens server."
+  },
+  "checked": {
+    "message": "$A$ links checked in $B$ ms",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "noneSuspicious": {
+    "message": "No suspicious links found on this page."
+  },
+  "badgePhishing": {
+    "message": "Phishing"
+  },
+  "badgeSuspicious": {
+    "message": "suspicious"
+  },
+  "tooltip": {
+    "message": "PhishLens: $A$ - $B$% probability of phishing",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      },
+      "b": {
+        "content": "$2"
+      }
+    }
+  },
+  "riskHigh": {
+    "message": "High risk"
+  },
+  "riskElevated": {
+    "message": "Elevated risk"
+  },
+  "checkLinkTitle": {
+    "message": "Check a link"
+  },
+  "checkLinkPlaceholder": {
+    "message": "paste any link, e.g. steamcommunity.com/..."
+  },
+  "checkLinkBtn": {
+    "message": "Check"
+  },
+  "scanHint": {
+    "message": "Only links that lead to other sites are checked and marked."
+  },
+  "settingsTitle": {
+    "message": "Settings"
+  },
+  "endpointLabel": {
+    "message": "PhishLens server address"
+  },
+  "endpointHint": {
+    "message": "This is the address of PhishLens on this computer, not a site to check. Usually http://127.0.0.1:5000."
+  },
+  "endpointInvalid": {
+    "message": "Only http://127.0.0.1:PORT or http://localhost:PORT is allowed here. To check a site, use the field above."
+  },
+  "disableSite": {
+    "message": "Don't check $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "enableSite": {
+    "message": "Check $A$ again",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "reloadToApply": {
+    "message": "Reload the page to apply."
+  },
+  "verdictSafe": {
+    "message": "Looks legitimate"
+  },
+  "probability": {
+    "message": "phishing probability $A$%",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "explainMore": {
+    "message": "full explanation"
+  },
+  "menuOpen": {
+    "message": "PhishLens: click for options"
+  },
+  "menuNotPhishing": {
+    "message": "This is not phishing"
+  },
+  "menuNotPhishingHint": {
+    "message": "Links to $A$ will no longer be flagged",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuDetails": {
+    "message": "Full explanation in PhishLens"
+  },
+  "menuTrusted": {
+    "message": "$A$ is now trusted",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "menuCannotTrust": {
+    "message": "This address cannot be trusted as a whole: $A$",
+    "placeholders": {
+      "a": {
+        "content": "$1"
+      }
+    }
+  },
+  "notPhishingShort": {
+    "message": "Not phishing"
+  },
+  "trustedTitle": {
+    "message": "Sites you trust"
+  },
+  "trustedEmpty": {
+    "message": "None yet"
+  },
+  "remove": {
+    "message": "Remove"
+  },
+  "trustedByYou": {
+    "message": "Trusted by you"
+  },
+  "qrScan": {
+    "message": "Check QR codes on the screen"
+  },
+  "qrNone": {
+    "message": "No QR code is visible on this screen."
+  },
+  "qrDanger": {
+    "message": "dangerous"
+  },
+  "qrOk": {
+    "message": "no threat"
+  },
+  "qrNoCapture": {
+    "message": "This page cannot be captured (browser pages and the Web Store are protected)."
+  },
+  "riskCaution": {
+    "message": "Caution: shared hosting",
+    "description": "risk level: Medium score on a shared hosting platform: check the page before entering data"
+  }
+}

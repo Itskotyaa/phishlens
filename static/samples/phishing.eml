@@ -1,0 +1,92 @@
+Return-Path: <bounce@mailer-7731.ru>
+Received: from mailer-7731.ru (unknown [185.234.10.17]) by mx.mail.kz; Wed, 30
+ Sep 2026 09:12:44 +0500
+Authentication-Results: mx.mail.kz; spf=fail smtp.mailfrom=mailer-7731.ru;
+ dkim=none; dmarc=fail header.from=kaspi-notify.com
+From: "Kaspi Bank" <security@kaspi-notify.com>
+Reply-To: kaspi.support.kz@gmail.com
+To: client@mail.kz
+Subject: =?utf-8?b?0JLQsNGIINGB0YfRkdGCINCx0YPQtNC10YIg0LfQsNCx0LvQvtC60Lg=?=
+ =?utf-8?b?0YDQvtCy0LDQvSDRh9C10YDQtdC3IDI0INGH0LDRgdCw?=
+Date: Wed, 30 Sep 2026 09:12:40 +0500
+Message-ID: <179086819109.1544.10500081138551438263@kaspi-notify.com>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="===============6092733754873055214=="
+
+--===============6092733754873055214==
+Content-Type: multipart/alternative;
+ boundary="===============1671906601255567262=="
+
+--===============1671906601255567262==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: base64
+
+0KPQstCw0LbQsNC10LzRi9C5INC60LvQuNC10L3RgiEK0JzRiyDQvtCx0L3QsNGA0YPQttC40LvQ
+uCDQv9C+0LTQvtC30YDQuNGC0LXQu9GM0L3Rg9GOINCw0LrRgtC40LLQvdC+0YHRgtGMLiDQodGA
+0L7Rh9C90L4g0L/QvtC00YLQstC10YDQtNC40YLQtSDQtNCw0L3QvdGL0LU6IGh0dHBzOi8va2Fz
+cGkua3ovbG9naW4K0JjQvdCw0YfQtSDRgdGH0ZHRgiDQsdGD0LTQtdGCINC30LDQsdC70L7QutC4
+0YDQvtCy0LDQvSDRh9C10YDQtdC3IDI0INGH0LDRgdCwLgpLYXNwaSBCYW5rCg==
+
+--===============1671906601255567262==
+MIME-Version: 1.0
+Content-Type: multipart/related;
+ boundary="===============4539599167650513887=="
+
+--===============4539599167650513887==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: base64
+
+PGh0bWw+PGJvZHkgc3R5bGU9ImZvbnQtZmFtaWx5OkFyaWFsIj4KPHA+0KPQstCw0LbQsNC10LzR
+i9C5INC60LvQuNC10L3RgiE8L3A+CjxwPtCc0Ysg0L7QsdC90LDRgNGD0LbQuNC70Lgg0L/QvtC0
+0L7Qt9GA0LjRgtC10LvRjNC90YPRjiDQsNC60YLQuNCy0L3QvtGB0YLRjCDQsiDQstCw0YjQtdC8
+INCw0LrQutCw0YPQvdGC0LUuIDxiPtCh0YDQvtGH0L3QvjwvYj4g0L/QvtC00YLQstC10YDQtNC4
+0YLQtSDQu9C40YfQvdGL0LUg0LTQsNC90L3Ri9C1LCDQuNC90LDRh9C1INGB0YfRkdGCINCx0YPQ
+tNC10YIg0LfQsNCx0LvQvtC60LjRgNC+0LLQsNC9INGH0LXRgNC10LcgMjQg0YfQsNGB0LAuPC9w
+Pgo8cD48YSBocmVmPSJodHRwOi8va2FzcGktYmFuay5rei1zZWN1cmUtbG9naW4uY29tL2F1dGg/
+aWQ9ODgyMTMiPmh0dHBzOi8va2FzcGkua3ovbG9naW48L2E+PC9wPgo8cD7QmNC70Lgg0L7RgtGB
+0LrQsNC90LjRgNGD0LnRgtC1IFFSLdC60L7QtCDQsiDQvNC+0LHQuNC70YzQvdC+0Lwg0L/RgNC4
+0LvQvtC20LXQvdC40Lg6PC9wPgo8aW1nIHNyYz0iY2lkOjE3OTA4NjgxOTExMC4xNTQ0LjE3MjQ2
+ODY2ODQwMzQ0NjAwMzc5QGxvY2FsaG9zdCIgd2lkdGg9IjE2MCI+CjxwPtChINGD0LLQsNC20LXQ
+vdC40LXQvCw8YnI+S2FzcGkgQmFuazwvcD4KPHAgc3R5bGU9ImZvbnQtc2l6ZToxMXB4O2NvbG9y
+OiM4ODgiPjxhIGhyZWY9Imh0dHBzOi8va2FzcGkua3ovIj5rYXNwaS5rejwvYT48L3A+CjwvYm9k
+eT48L2h0bWw+Cg==
+
+--===============4539599167650513887==
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-ID: <179086819110.1544.17246866840344600379@localhost>
+MIME-Version: 1.0
+Content-Disposition: inline
+
+iVBORw0KGgoAAAANSUhEUgAAAZoAAAGaAQAAAAAefbjOAAAC+UlEQVR4nO2cQY6jMBBFX40tZUmk
+PkAfBa42N4Oj5AAtwbIl0J+FbSCZkUY9PQ1pKK/ikCeMKFX9Kpdj4sOj+/FxBhxyyCGHHHLIoWNC
+lkfEmiECQ57SmVmZmlmzy/Ic2h6qJUk9qK1GoJKgejcgCAiSJN1D2y3Poe2hYXYAQ8TsOpnUB1H3
+U7qQXMZey3NoN8gaJpNuOWCYvUpqv+JODn0TqLsGWUMQdQ/UPVjzJXdy6CmhEgkqAQNQtyAYMaox
+CkAMsK5kPfkzOfQfoBQhrpB0RDNEqG8XWTNErGFKqcZey3NoOwjdj/RlrZxwqC1pxmq0T/5MDn0G
+ShZBLa2EQ7aNaoScfULKSGu3iKNDxSL6peIQlIoSqUaRvMWI2vJjt4hDQ+UlJ39AevHUGlFbLYln
+thK3iONDRUf0kIRDnoZkDMkOHsSEW8SRoVXUIBWrZ2NQT/EWBLmOOAlUAsH9p7bKyrKYhZSCiPuI
+w0N3drAEhz5o0ZM5/+hdWZ4BmqNG0Qx5A3QWlYtZuI44BfSYa6QqRDIQQqpQZZXhucapoOFSylS3
+S3r71qQrk+nn64ja4eL9ESeA5p2uN6OzMEL1bmV/6wWrNUXqWxyhejNtvTyHdoKsmSuVDBfR2UXW
+pGmkRJIga3ZZnkOb+wjBFMUQxxQw8sUpiiGMdA1A1eM+4vjQKtdY16Duco1UpvLs8xzQ7CMEXRNH
+ddceA0MQRmOICIKMaiyi48mfyaHPQPO+Rtn7rFfJaCjeovRnu484PlR6IdLIJrA2i2rponGLOAP0
+ew/VXKvKPRO5U2JppXGLODT06CNWexhZXi41S/cRZ4CyWKxbgOEla0wqJXkJVc/Kb2y9PId2g8qZ
+rtx8PcSyEd5TDn8yn9z4Js/k0L9A8WGu7hryeY26HaM6S/Xs0VLBauPlObQ/lJ1ChO5K7tPvrpPl
+LbC9l+fQV0Or7vy7hrqwarpdpRmuLA8P/SHXyAc0VrkG3md5Hsj09988Dv9nMocccsghhxxyCOAX
+uMq9sAl5w8gAAAAASUVORK5CYII=
+
+--===============4539599167650513887==--
+
+--===============1671906601255567262==--
+
+--===============6092733754873055214==
+Content-Type: text/html
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment;
+ filename*0*=utf-8''%D0%92%D1%8B%D0%BF%D0%B8%D1%81%D0%BA%D0%B0_%D0%BF%D0%BE_;
+ filename*1*=%D1%81%D1%87%D1%91%D1%82%D1%83.pdf.html
+MIME-Version: 1.0
+
+PGh0bWw+PGJvZHk+PGZvcm0gYWN0aW9uPSJodHRwOi8va2FzcGktYmFuay5rei1zZWN1cmUtbG9n
+aW4uY29tL3Bvc3QiPi4uLjwvZm9ybT48L2JvZHk+PC9odG1sPg==
+
+--===============6092733754873055214==--
